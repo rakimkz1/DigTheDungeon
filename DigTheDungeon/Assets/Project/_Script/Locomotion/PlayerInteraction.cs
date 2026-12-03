@@ -5,6 +5,7 @@ using static UnityEngine.GraphicsBuffer;
 [Serializable]
 public class PlayerInteraction
 {
+	/*
 	public LayerMask InteractionLayer;
 	public float InteractDistance = 3;
 	public Transform Hand;
@@ -157,4 +158,5 @@ public class PlayerInteraction
 	{
 		return Physics.Raycast(camera.position, camera.forward, out hit, InteractDistance, InteractionLayer);
 	}
+	*/
 }

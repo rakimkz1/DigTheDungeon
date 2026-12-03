@@ -23,7 +23,7 @@ public class PlayerManager : MonoBehaviour
 	{
 		locomotion.Init(this);
 		headSimulation.Init(this);
-		interaction.Init(cameraPivot);
+		//interaction.Init(cameraPivot);
 
 		Cursor.lockState = CursorLockMode.Locked;
 	}
@@ -33,7 +33,7 @@ public class PlayerManager : MonoBehaviour
 		if (isPause) { return; }
 
 		locomotion.Update();
-		interaction.Update();
+		//interaction.Update();
 		headSimulation.Update();
 	}
 
