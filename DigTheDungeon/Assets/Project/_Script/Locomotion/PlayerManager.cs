@@ -11,12 +11,10 @@ public class PlayerManager : MonoBehaviour
 	[SerializeField] private PlayerLocomotion locomotion;
 	[SerializeField] private HeadSimulation headSimulation;
 	[SerializeField] private PlayerInteraction interaction;
-	[SerializeField] private PlayerBlowing blowing;
 
 	[Header("Links")]				// links that need for other classes 
 	public Rigidbody rigidbody;
 	public Transform cameraPivot;
-	public BonfireManager bonfire;
 
 
 	public bool isPause = false;
@@ -26,7 +24,6 @@ public class PlayerManager : MonoBehaviour
 		locomotion.Init(this);
 		headSimulation.Init(this);
 		interaction.Init(cameraPivot);
-		blowing.Init(this);
 
 		Cursor.lockState = CursorLockMode.Locked;
 	}
@@ -38,7 +35,6 @@ public class PlayerManager : MonoBehaviour
 		locomotion.Update();
 		interaction.Update();
 		headSimulation.Update();
-		blowing.Update();
 	}
 
 	private void FixedUpdate()
@@ -50,7 +46,7 @@ public class PlayerManager : MonoBehaviour
 	[ContextMenu("Get100Money")]
 	public void Get100Money()
 	{
-		Wallet.Add(100);
+		//Wallet.Add(100);
 	}
 
 }
