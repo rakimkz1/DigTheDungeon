@@ -1,19 +1,26 @@
-﻿using System;
-using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Artefact : MonoBehaviour, IInteractable
 {
     public Transform[] points;
     public float cost;
     public float carveThroushold;
+    public ItemType itemType;
 
     public void Interact()
     {
-        CheckThrousHold();
+        if (CheckThrousHold())
+        {
+            PlayerInventary.instance.AddItem(itemType);
+            RemoveArtefact();
+        }
+    }
+    private void RemoveArtefact()
+    {
+        Destroy(gameObject);
     }
 
-    private void CheckThrousHold()
+    private bool CheckThrousHold()
     {
         int count = 0;
         for(int i = 0; i < points.Length; i++)
@@ -21,8 +28,8 @@ public class Artefact : MonoBehaviour, IInteractable
             if (!GroundView.Instance.IsPosInGround(points[i].position))
                 count++;
         }
-        //if(count / points.Length >= carveThroushold)
-
-
+        if (count / points.Length >= carveThroushold)
+            return true;
+        return false;
     }
 }
