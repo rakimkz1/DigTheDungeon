@@ -14,6 +14,7 @@ public class PlayerManager : MonoBehaviour
 
 	[Header("Links")]				// links that need for other classes 
 	public Rigidbody rigidbody;
+	public Transform head;
 	public Transform cameraPivot;
 
 
@@ -40,6 +41,11 @@ public class PlayerManager : MonoBehaviour
 	private void FixedUpdate()
 	{
 		locomotion.FixedUpdate();
+	}
+
+	private void OnDrawGizmos()
+	{
+		headSimulation.OnGizmos(head);
 	}
 
 

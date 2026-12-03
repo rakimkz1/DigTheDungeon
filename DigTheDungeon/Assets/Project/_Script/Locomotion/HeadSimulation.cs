@@ -4,6 +4,7 @@ using UnityEngine;
 [Serializable]
 public class HeadSimulation
 {
+	public float SittingStrength = 0.6f;
 	public float Damping;			// Position Lerp
 	public float Strength;			// value how mush effect will seen
 	public float ShakingSpeed;		// Sin Frequency when running
@@ -12,6 +13,7 @@ public class HeadSimulation
 
 	private PlayerManager player;	// basic class
 	private Rigidbody rb;
+	private Transform head;	
 	private Transform cameraPivot;	
 
 	private Vector3 velocity = Vector3.zero;	// camera velocity 
@@ -23,6 +25,7 @@ public class HeadSimulation
 		player = playerManager;
 		rb = player.rigidbody;
 		cameraPivot = player.cameraPivot;
+		head = player.head;
 	}
 
 	public void Update()
@@ -34,7 +37,7 @@ public class HeadSimulation
 		Vector3 shake = Vector3.up * (Mathf.PerlinNoise(0, Time.timeSinceLevelLoad) * Mathf.Sin(tick) * Mathf.Clamp01(velocity.magnitude) * 1.5f);
 		Vector3 lowShake = ((cameraPivot.transform.right * Mathf.PerlinNoise(Time.timeSinceLevelLoad, 0) * NoiseStrength.x) + (Vector3.up * Mathf.PerlinNoise(0, Time.timeSinceLevelLoad) * NoiseStrength.y)) * (1 - Mathf.Clamp01(velocity.magnitude * 0.1f));
 
-		Vector3 dir = velocity + (Vector3.down * velocity.magnitude * 0.3f);
+		Vector3 dir = velocity + (Vector3.down * velocity.magnitude * 0.2f);
 
 		if (player.Locomotion.onGround)
 		{
@@ -43,5 +46,16 @@ public class HeadSimulation
 		}
 		
 		cameraPivot.position = (dir * Strength) + cameraPivot.parent.position;
+	}
+
+	public void OnGizmos(Transform head)
+	{
+		float lerped = Mathf.Lerp(0, head.localPosition.y, SittingStrength);
+		Vector3 SittingPos = head.parent.position + Vector3.up * lerped;
+
+		Gizmos.color = Color.yellow;
+		Gizmos.DrawSphere(head.position, 0.1f);
+		Gizmos.DrawLine(head.position, SittingPos);
+		Gizmos.DrawSphere(SittingPos, 0.1f);
 	}
 }

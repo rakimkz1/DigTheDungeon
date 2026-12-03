@@ -12,8 +12,8 @@ public class PlayerLocomotion
 	public bool onGround = true;
 
 	public LayerMask groundLayer;
-	public Transform Head;					// Head pivot
-
+	
+	private Transform Head;					// Head pivot
 	private PlayerManager playerManager;	// Base PlayerClass
 	private Transform transform;			// Player Transform
 	private Rigidbody rb;
@@ -29,6 +29,7 @@ public class PlayerLocomotion
 		playerManager = manager;
 		transform = playerManager.transform;
 		rb = playerManager.rigidbody;
+		Head = manager.head;
 	}
 
 
