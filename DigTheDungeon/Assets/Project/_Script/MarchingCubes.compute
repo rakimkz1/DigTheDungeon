@@ -1,0 +1,154 @@
+// Marching Cubes на GPU.
+//  • March — строит треугольники для региона ячеек (одного чанка) и кладёт их в Append-буфер.
+//  • Carve — вырезает/добавляет шар прямо в буфере плотности на GPU (без заливки данных с CPU).
+//
+// Соглашения те же, что в MarchingCubesVolume.cs: 0 = воздух, 1 = земля, поверхность на _Iso,
+// угол ячейки считается "воздухом" (бит в cubeIndex), если плотность < _Iso.
+
+#pragma kernel March
+#pragma kernel Carve
+
+struct Vertex
+{
+    float3 position;
+    float3 normal;
+};
+
+struct Tri
+{
+    Vertex a;
+    Vertex b;
+    Vertex c;
+};
+
+RWStructuredBuffer<float> _Density;
+StructuredBuffer<int> _TriTable;          // 256 * 16, список рёбер, закрытый -1
+AppendStructuredBuffer<Tri> _Tris;
+
+int3 _Size;           // размер матрицы в точках
+float _Iso;
+int _Closed;          // 1 — за краем матрицы воздух (меш замкнут)
+float _CellSize;
+
+int3 _RegionMin;      // первая ячейка региона (может быть -1 у края матрицы)
+int3 _RegionCount;    // сколько ячеек в регионе по каждой оси
+int3 _OriginCell;     // ячейка, от которой считаются локальные координаты вершин (позиция объекта чанка)
+
+float3 _CarveCenter;  // в единицах сетки (локальная позиция / CellSize)
+float _CarveRadius;   // тоже в единицах сетки
+int3 _CarveMin;       // первая точка области
+int3 _CarveCount;     // количество точек области
+int _CarveAdd;        // 0 — вырезать, 1 — добавить землю
+
+// Углы ячейки (порядок Paul Bourke, как в CPU-версии).
+static const int3 CORNER[8] =
+{
+    int3(0, 0, 0), int3(1, 0, 0), int3(1, 1, 0), int3(0, 1, 0),
+    int3(0, 0, 1), int3(1, 0, 1), int3(1, 1, 1), int3(0, 1, 1)
+};
+
+// Для каждого из 12 рёбер: нижний и верхний углы (нижний — тот, у которого меньше координата вдоль оси ребра).
+static const int EDGE_LO[12] = { 0, 1, 3, 0, 4, 5, 7, 4, 0, 1, 2, 3 };
+static const int EDGE_HI[12] = { 1, 2, 2, 3, 5, 6, 6, 7, 4, 5, 6, 7 };
+
+float Sample(int3 p)
+{
+    if (any(p < 0) || any(p >= _Size))
+    {
+        if (_Closed != 0) return 0.0;
+        p = clamp(p, int3(0, 0, 0), _Size - 1);
+    }
+    return _Density[p.x + _Size.x * (p.y + _Size.y * p.z)];
+}
+
+float3 Gradient(int3 p)
+{
+    return float3(
+        Sample(p + int3(1, 0, 0)) - Sample(p - int3(1, 0, 0)),
+        Sample(p + int3(0, 1, 0)) - Sample(p - int3(0, 1, 0)),
+        Sample(p + int3(0, 0, 1)) - Sample(p - int3(0, 0, 1)));
+}
+
+Vertex MakeVertex(int edge, int3 cell, float c[8], float3 g[8])
+{
+    int lo = EDGE_LO[edge];
+    int hi = EDGE_HI[edge];
+
+    float a = c[lo];
+    float b = c[hi];
+    float t = saturate((_Iso - a) / (b - a));
+
+    float3 pLo = (float3)(cell + CORNER[lo] - _OriginCell);
+    float3 pHi = (float3)(cell + CORNER[hi] - _OriginCell);
+
+    Vertex v;
+    v.position = lerp(pLo, pHi, t) * _CellSize;
+
+    // Нормаль — градиент плотности, смотрит из земли в воздух (интерполяция между градиентами концов ребра).
+    float3 n = -lerp(g[lo], g[hi], t);
+    float m = length(n);
+    v.normal = m > 1e-6 ? n / m : float3(0, 1, 0);
+    return v;
+}
+
+[numthreads(8, 8, 8)]
+void March(uint3 id : SV_DispatchThreadID)
+{
+    int3 local = (int3)id;
+    if (any(local >= _RegionCount)) return;
+
+    int3 cell = _RegionMin + local;
+
+    float c[8];
+    int cubeIndex = 0;
+    [unroll]
+    for (int i = 0; i < 8; i++)
+    {
+        c[i] = Sample(cell + CORNER[i]);
+        if (c[i] < _Iso) cubeIndex |= 1 << i;
+    }
+
+    // Целиком воздух или целиком земля — поверхности нет.
+    if (cubeIndex == 0 || cubeIndex == 255) return;
+
+    // Градиенты считаем только для ячеек с поверхностью, один раз на угол.
+    float3 g[8];
+    [unroll]
+    for (int j = 0; j < 8; j++)
+        g[j] = Gradient(cell + CORNER[j]);
+
+    int row = cubeIndex * 16;
+    for (int k = 0; k < 15; k += 3)
+    {
+        int e0 = _TriTable[row + k];
+        if (e0 < 0) break;
+
+        Tri t;
+        t.a = MakeVertex(e0, cell, c, g);
+        t.b = MakeVertex(_TriTable[row + k + 1], cell, c, g);
+        t.c = MakeVertex(_TriTable[row + k + 2], cell, c, g);
+        _Tris.Append(t);
+    }
+}
+
+[numthreads(8, 8, 8)]
+void Carve(uint3 id : SV_DispatchThreadID)
+{
+    int3 local = (int3)id;
+    if (any(local >= _CarveCount)) return;
+
+    int3 p = _CarveMin + local;
+    if (any(p < 0) || any(p >= _Size)) return;
+
+    float d = distance((float3)p, _CarveCenter);
+    int index = p.x + _Size.x * (p.y + _Size.y * p.z);
+    float cur = _Density[index];
+
+    // Та же формула, что в MarchingCubesVolume.ApplySphere: поле шара с наклоном 1 на ячейку.
+    if (_CarveAdd == 0)
+        cur = min(cur, saturate(_Iso + (d - _CarveRadius)));
+    else
+        cur = max(cur, saturate(_Iso - (d - _CarveRadius)));
+
+    _Density[index] = cur;
+}

@@ -440,4 +440,20 @@ internal static class MarchingCubesTables
         }
         return table;
     }
+
+    /// <summary>
+    /// Плоская таблица для GPU: 256 строк по 16 int. В строке — номера рёбер (по три на треугольник),
+    /// дальше -1 как терминатор. Загружается в ComputeBuffer один раз при старте.
+    /// </summary>
+    public static int[] BuildFlatTable()
+    {
+        var flat = new int[256 * 16];
+        for (int i = 0; i < 256; i++)
+        {
+            int[] t = Triangles[i];
+            for (int k = 0; k < 16; k++)
+                flat[i * 16 + k] = k < t.Length ? t[k] : -1;
+        }
+        return flat;
+    }
 }

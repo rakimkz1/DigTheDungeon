@@ -1,12 +1,14 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 public class PlayerInventary : MonoBehaviour
 {
     public int invertorySize;
     public List<ItemType> invetoryItem;
+    public List<GameObject> invetoryPanels;
+    public List<Image> invetoryPanelImage;
 
     public static PlayerInventary instance;
     private int currentItemNumber = 0;
@@ -19,6 +21,10 @@ public class PlayerInventary : MonoBehaviour
     private void Start()
     {
         invetoryItem = new List<ItemType>(invertorySize);
+        for(int i = 0; i < invertorySize; i++)
+        {
+            invetoryPanels[i].SetActive(true);
+        }
     }
 
     public bool AddItem(ItemType item)
