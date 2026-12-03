@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using Cysharp.Threading.Tasks;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -7,7 +6,7 @@ public class PlayersDick : MonoBehaviour
 {
     public float dickColdown = 1f;
     public float dickDistance = 3f;
-    public int dickRadius = 1;
+    public float dickRadius = 1f;
     public LayerMask dickMask;
 
     private Camera mainCamera;
@@ -27,10 +26,10 @@ public class PlayersDick : MonoBehaviour
         }
     }
 
-    private async Task DickColdown()
+    private async UniTask DickColdown()
     {
         isDickable = false;
-        await Task.Delay((int)(dickColdown * 1000));
+        await UniTask.Delay((int)(dickColdown * 1000));
         isDickable = true;
     }
 

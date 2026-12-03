@@ -22,6 +22,7 @@ public class GroundView : MonoBehaviour
     {
         cubesVolume = new MarchingCubesVolume(sizeX, sizeY, SizeZ, cellSize);
         meshFilter = GetComponent<MeshFilter>();
+        meshColider = GetComponent<MeshCollider>();
         cubesVolume.Fill(1f);
         meshFilter.sharedMesh = cubesVolume.BuildMesh();
         meshColider.sharedMesh = meshFilter.sharedMesh;

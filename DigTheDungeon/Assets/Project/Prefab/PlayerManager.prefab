@@ -43,6 +43,9 @@ GameObject:
   - component: {fileID: 4126160096394652061}
   - component: {fileID: 9131575540483180602}
   - component: {fileID: 811337506854961565}
+  - component: {fileID: 4106447994856988094}
+  - component: {fileID: 5018203046750887060}
+  - component: {fileID: 916112187595652651}
   m_Layer: 0
   m_Name: PlayerManager
   m_TagString: Untagged
@@ -88,7 +91,7 @@ MonoBehaviour:
     onGround: 1
     groundLayer:
       serializedVersion: 2
-      m_Bits: 1
+      m_Bits: 65
   headSimulation:
     SittingStrength: 0.5
     Damping: 5
@@ -126,6 +129,53 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &4106447994856988094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864490128700717119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320b90087367716428bc662c43d7e63e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayersDick
+  dickColdown: 1
+  dickDistance: 3
+  dickRadius: 1
+  dickMask:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &5018203046750887060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864490128700717119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6f8a055238ae74eb11485e2f25ee16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventary
+  invertorySize: 3
+  invetoryItem: 
+--- !u!114 &916112187595652651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864490128700717119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7dd600c63548444783cd4918820a81a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteratable
+  interactDistance: 1
+  interactPanel: {fileID: 0}
+  interactColdown: 1
 --- !u!1 &4719655179452641772
 GameObject:
   m_ObjectHideFlags: 0
