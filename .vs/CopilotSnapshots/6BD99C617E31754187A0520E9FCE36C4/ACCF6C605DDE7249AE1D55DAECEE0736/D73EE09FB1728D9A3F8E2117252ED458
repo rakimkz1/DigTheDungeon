@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ArtefactGenerateManager : MonoBehaviour
+{
+    public int sizeX;
+    public int sizeY;
+    public int SizeZ;
+    public List<ArtefactDate> artefactDates = new();
+
+    public int artefactMaxCount;
+    public int artefactMinCount;
+    public AnimationCurve costCurve;
+    public AnimationCurve countCurve;
+
+    private int artefactCount;
+    private void Start()
+    {
+        artefactCount = UnityEngine.Random.Range(artefactMinCount, artefactMaxCount);
+        GenerateArtefacts();
+    }
+
+    private void GenerateArtefacts()
+    {
+
+    }
+}
+[Serializable]
+public class ArtefactDate
+{
+    public GameObject ArtefactPrefab;
+    public float cost;
+}
