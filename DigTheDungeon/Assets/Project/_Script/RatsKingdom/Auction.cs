@@ -1,0 +1,149 @@
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Auction : MonoBehaviour
+{
+	public float CoolDown;
+	public List<Auctioneer> AuctioneerList;
+	public List<Slot> Slots;
+	public Image CdBar;
+
+	public Transform BackButton;
+	public Transform ShopButton;
+
+	public AuctionSlots AuctionSlots;
+
+	public bool isAuctioning;
+
+	public bool cancellWaiting = false;
+
+
+
+	private void Start()
+	{
+		CdBar.fillAmount = 0;
+	}
+
+
+	[ContextMenu("StartAuction")]
+	public void StartAuction()
+	{
+		if (Slots.Count == 0) return;
+
+		foreach (Slot slot in Slots)
+		{
+			AuctionSlots.AddSlot(slot);
+		}
+
+		Slots.Clear();
+
+		_ = AuctionLoop();
+	}
+
+	[ContextMenu("Sale")]
+	public void Sold()
+	{
+		bool isContinue = AuctionSlots.ReleaseLastSlot();
+	}
+
+
+	public void BuySlot(int price)
+	{
+		//MoneyManager.instance.AddMoney(price);
+
+		Debug.Log("BuyingSlot");
+		cancellWaiting = true;
+	}
+
+
+	public async UniTask AuctionLoop()
+	{
+		BackButton.DOLocalMoveY(-750, 0.4f).SetEase(Ease.InBack);
+		ShopButton.DOLocalMoveX(1437, 0.6f).SetEase(Ease.InBack);
+
+		isAuctioning = true;
+
+		bool isDone = false;
+		while (!isDone)
+		{
+			List<Auctioneer> auctioneers = GetRandomAuctioneers(AuctioneerList, 8);
+			
+			foreach (Auctioneer a in auctioneers)
+			{
+				a.GetPrice(AuctionSlots.slots[0].valuable);
+			}
+			float t = 0;
+
+			while (true)
+			{
+				t += Time.deltaTime / CoolDown;
+				t = Mathf.Clamp01(t);
+
+				CdBar.fillAmount = 1 - t;
+
+				if (t == 1)
+				{
+					auctioneers[0].BuySlot();
+				}
+
+				if (cancellWaiting)
+				{
+					Debug.Log("cancellWaiting");
+					cancellWaiting = false;
+
+					bool isContinue = AuctionSlots.ReleaseLastSlot();
+					if (!isContinue)
+					{
+						isDone = true;
+					}
+
+					foreach (var a in auctioneers)
+					{
+						a.SitDawn();
+					}
+
+					break;
+				}
+				await UniTask.Yield();
+			}
+
+		}
+		CdBar.fillAmount = 0;
+		isAuctioning = false;
+
+		BackButton.DOLocalMoveY(-453, 0.4f).SetEase(Ease.OutBack);
+		ShopButton.DOLocalMoveX(657, 0.6f).SetEase(Ease.OutBack);
+	}
+
+
+	private List<Auctioneer> GetRandomAuctioneers(List<Auctioneer> source, int count)
+	{
+		List<Auctioneer> pool = new List<Auctioneer>(source);
+		List<Auctioneer> result = new List<Auctioneer>();
+
+		count = Mathf.Min(count, pool.Count);
+
+		for (int i = 0; i < count; i++)
+		{
+			int ind = UnityEngine.Random.Range(0, pool.Count);
+
+			result.Add(pool[ind]);
+			pool.RemoveAt(ind);
+		}
+
+		return result;
+	}
+}
+
+
+[Serializable]
+public class Slot
+{
+	public int valuable;
+	public Sprite Sprite;
+}
+
