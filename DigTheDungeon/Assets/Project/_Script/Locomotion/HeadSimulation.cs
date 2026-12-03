@@ -9,14 +9,19 @@ public class HeadSimulation
 	public float Strength;			// value how mush effect will seen
 	public float ShakingSpeed;		// Sin Frequency when running
 
-	public Vector2 NoiseStrength;	// noise amplitude when standing
+	public Vector2 NoiseStrength;   // noise amplitude when standing
+	public LayerMask groundLayer;
 
 	private PlayerManager player;	// basic class
 	private Rigidbody rb;
 	private Transform head;	
 	private Transform cameraPivot;	
 
-	private Vector3 velocity = Vector3.zero;	// camera velocity 
+	private Vector3 velocity = Vector3.zero;    // camera velocity 
+
+	private float headHeight;
+	private bool isSitting;
+	private float sittingHeight => Mathf.Lerp(0, headHeight, SittingStrength);
 
 	private float tick;				// custom time counter
 
@@ -26,10 +31,25 @@ public class HeadSimulation
 		rb = player.rigidbody;
 		cameraPivot = player.cameraPivot;
 		head = player.head;
+
+		headHeight = head.localPosition.y;
 	}
 
 	public void Update()
 	{
+		float height = Sitting();
+
+		if (height != headHeight || isSitting)
+		{
+			if (height == headHeight)
+			{
+				isSitting = false;
+			}
+
+			isSitting = true;
+			head.localPosition = Vector3.up * height;
+		}
+
 		tick += Time.deltaTime * ShakingSpeed * rb.linearVelocity.magnitude * 0.2f;
 
 		velocity = Vector3.Lerp(velocity, rb.linearVelocity, Time.deltaTime * Damping);
@@ -57,5 +77,17 @@ public class HeadSimulation
 		Gizmos.DrawSphere(head.position, 0.1f);
 		Gizmos.DrawLine(head.position, SittingPos);
 		Gizmos.DrawSphere(SittingPos, 0.1f);
+	}
+
+	private float Sitting()
+	{
+		RaycastHit hit;
+		if (Physics.Raycast(player.transform.position + Vector3.up * 0.1f, player.transform.up, out hit, headHeight, groundLayer))
+		{
+			float height = hit.point.y - player.transform.position.y - 0.12f;
+			return height;
+		}
+
+		return headHeight;
 	}
 }
