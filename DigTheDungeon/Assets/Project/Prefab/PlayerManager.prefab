@@ -98,6 +98,9 @@ MonoBehaviour:
     Strength: 0.07
     ShakingSpeed: 15
     NoiseStrength: {x: 1, y: 1.5}
+    groundLayer:
+      serializedVersion: 2
+      m_Bits: 65
   rigidbody: {fileID: 811337506854961565}
   head: {fileID: 5351588640651273013}
   cameraPivot: {fileID: 7368450449572210706}
