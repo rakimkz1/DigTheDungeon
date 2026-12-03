@@ -26,7 +26,7 @@ using UnityEngine.Rendering;
 /// Для каждого затронутого чанка вызываешь BuildMesh(chunkMesh, chunkMin, chunkSize), а объект чанка
 /// ставишь в localPosition = vol.CellToLocal(chunkMin). Нормали считаются по всей матрице, поэтому швов нет.
 /// </summary>
-public sealed class MarchingCubesVolume
+public class MarchingCubesVolume
 {
     public const float Air = 0f;
     public const float Solid = 1f;
