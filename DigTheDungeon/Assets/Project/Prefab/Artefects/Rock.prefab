@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &6751419151906460687
+--- !u!1 &6402309712736337109
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,48 +8,48 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 938596894392689720}
-  - component: {fileID: 6823657332618567877}
-  - component: {fileID: 7674155742829401329}
-  - component: {fileID: 5775695594258155587}
-  - component: {fileID: 2953855667261899942}
+  - component: {fileID: 5936781589086873747}
+  - component: {fileID: 775179928557958032}
+  - component: {fileID: 8746591630962934704}
+  - component: {fileID: 3695136225011027482}
+  - component: {fileID: 4641652595476677391}
   m_Layer: 0
-  m_Name: Rock
+  m_Name: rock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &938596894392689720
+--- !u!4 &5936781589086873747
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6751419151906460687}
+  m_GameObject: {fileID: 6402309712736337109}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.55015, y: 0.04024, z: -0.93574}
-  m_LocalScale: {x: 0.33532, y: 0.33532, z: 0.33532}
+  m_LocalRotation: {x: -0.70710695, y: 0, z: 0, w: 0.7071066}
+  m_LocalPosition: {x: 0, y: 3.3086693, z: 9.405977}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6823657332618567877
+--- !u!33 &775179928557958032
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6751419151906460687}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &7674155742829401329
+  m_GameObject: {fileID: 6402309712736337109}
+  m_Mesh: {fileID: -2939287686661686798, guid: 0bdc297939e65c040be08b62e0ceedaa, type: 3}
+--- !u!23 &8746591630962934704
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6751419151906460687}
+  m_GameObject: {fileID: 6402309712736337109}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 08812b7ad86e38f44ab5f4810ee10cb1, type: 2}
+  - {fileID: 2100000, guid: 9480769181b4c714980e8b2b89e1ffe1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -92,13 +92,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5775695594258155587
+--- !u!65 &3695136225011027482
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6751419151906460687}
+  m_GameObject: {fileID: 6402309712736337109}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -111,21 +111,21 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2953855667261899942
+  m_Size: {x: 1.0314522, y: 1.2924521, z: 0.8047869}
+  m_Center: {x: -0.0014565289, y: -0.035182945, z: 0.28312725}
+--- !u!114 &4641652595476677391
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6751419151906460687}
+  m_GameObject: {fileID: 6402309712736337109}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd5a7ea735239f7438cae80f99cd367b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Artefact
   points: []
-  cost: 100
+  cost: 0
   carveThroushold: 0
-  itemType: 1
+  itemType: 0

@@ -1,7 +1,23 @@
 ﻿public enum ItemType
 {
     Null,
-    Artefact1,
-    Artefact2,
-    Artefact3
+    Axe,
+    Apple,
+    Blade,
+    Book,
+    Book2,
+    Clock,
+    Cristal,
+    Devid,
+    Doll,
+    DollFox,
+    Grimuar,
+    Holocron,
+    Mushmeru,
+    Painting,
+    Ring,
+    RingRed,
+    Rock,
+    Spoon,
+    Stick
 }

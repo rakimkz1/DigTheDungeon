@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &242370100779495583
+--- !u!1 &1511696300519241905
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,48 +8,48 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2668529871777285386}
-  - component: {fileID: 5542132493895269097}
-  - component: {fileID: 2702574341373893924}
-  - component: {fileID: 7828835148228932313}
-  - component: {fileID: 3575938485349004854}
+  - component: {fileID: 7487835300984973220}
+  - component: {fileID: 8291789606471473492}
+  - component: {fileID: 2903280788414250772}
+  - component: {fileID: 5585466108989011848}
+  - component: {fileID: 4593936500183049499}
   m_Layer: 0
-  m_Name: Gold
+  m_Name: Spoon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2668529871777285386
+--- !u!4 &7487835300984973220
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242370100779495583}
+  m_GameObject: {fileID: 1511696300519241905}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.55015, y: 0.04024, z: -0.93574}
-  m_LocalScale: {x: 0.33532, y: 0.33532, z: 0.33532}
+  m_LocalRotation: {x: 0.000000037485364, y: 0.8298486, z: -0.000000055748735, w: 0.55798864}
+  m_LocalPosition: {x: -5.684342e-14, y: 2.6850781, z: 3.8067293}
+  m_LocalScale: {x: 1.0000002, y: 1, z: 1.0000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &5542132493895269097
+--- !u!33 &8291789606471473492
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242370100779495583}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &2702574341373893924
+  m_GameObject: {fileID: 1511696300519241905}
+  m_Mesh: {fileID: -1142214985056767536, guid: 0bdc297939e65c040be08b62e0ceedaa, type: 3}
+--- !u!23 &2903280788414250772
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242370100779495583}
+  m_GameObject: {fileID: 1511696300519241905}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ab8b2417eeaa7af4c8120956ee9ee0f7, type: 2}
+  - {fileID: 2100000, guid: fe150eac56d41d8478da1097ebb26603, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -92,13 +92,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &7828835148228932313
+--- !u!65 &5585466108989011848
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242370100779495583}
+  m_GameObject: {fileID: 1511696300519241905}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -111,21 +111,21 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3575938485349004854
+  m_Size: {x: 0.9755913, y: 3.3478093, z: 0.7812128}
+  m_Center: {x: -0.023927929, y: 1.6863208, z: 0.06893485}
+--- !u!114 &4593936500183049499
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 242370100779495583}
+  m_GameObject: {fileID: 1511696300519241905}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd5a7ea735239f7438cae80f99cd367b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Artefact
   points: []
-  cost: 2500
+  cost: 0
   carveThroushold: 0
-  itemType: 3
+  itemType: 0
