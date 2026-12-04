@@ -1,19 +1,28 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-
 
 public class QuoteManager : MonoBehaviour
 {
     public List<Quote> quoteList;
     public static QuoteManager instance;
+    public TextMeshProUGUI quoteLevel;
+    public TextMeshProUGUI quoteText;
+    public string[] quoteContent;
 
     private int placedFigure;
     public int currentQuote = 0;
     private void Awake()
     {
         instance = this;
+        ShowQuoteContent();
+    }
+
+    private void ShowQuoteContent()
+    {
+        quoteText.text = quoteContent[currentQuote] + $" {placedFigure} / {quoteList[currentQuote].count}";
+        quoteLevel.text = (currentQuote + 1).ToString();
     }
 
     public void PlaceFigure(CardanFigurType type)

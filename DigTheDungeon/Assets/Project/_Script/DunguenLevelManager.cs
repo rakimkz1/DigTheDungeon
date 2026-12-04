@@ -18,44 +18,15 @@ public class DunguenLevelManager : MonoBehaviour
 
     public int GetDungeonLevelOnPoint(Vector3 point)
     {
-        if (highestPoint == null ||
-            lowestPoint == null ||
-            dungionLevels == null ||
-            dungionLevels.Count == 0)
+        if (point.y > highestPoint.position.y || point.y < lowestPoint.position.y)
+            return -1;
+        float target = Mathf.InverseLerp(highestPoint.position.y, lowestPoint.position.y, point.y);
+
+        for(int i = 0; i < dungionLevels.Count; i++)
         {
-            return -1;
+            if (dungionLevels[i].lowPoint < target && dungionLevels[i].highPoint > target)
+                return (dungionLevels.Count - 1) - i;
         }
-
-        float highestY = Mathf.Max(
-            highestPoint.position.y,
-            lowestPoint.position.y);
-
-        float lowestY = Mathf.Min(
-            highestPoint.position.y,
-            lowestPoint.position.y);
-
-        if (Mathf.Approximately(highestY, lowestY))
-            return -1;
-
-        if (point.y > highestY || point.y < lowestY)
-            return -1;
-
-        float target = Mathf.InverseLerp(highestY, lowestY, point.y);
-
-        for (int i = 0; i < dungionLevels.Count; i++)
-        {
-            Level level = dungionLevels[i];
-
-            if (level == null)
-                continue;
-
-            if (target >= level.highPoint &&
-                target <= level.lowPoint)
-            {
-                return i;
-            }
-        }
-
         return -1;
     }
 

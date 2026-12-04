@@ -17,6 +17,7 @@ public class Artefact : MonoBehaviour, IInteractable
     }
     private void RemoveArtefact()
     {
+        ArtefactGenerateManager.instance.ArtefactsPosition.Remove(transform);
         Destroy(gameObject);
     }
 

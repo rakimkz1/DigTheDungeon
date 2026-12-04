@@ -81,12 +81,12 @@ public class HeadSimulation
 
 	private float Sitting()
 	{
-		RaycastHit hit;
-		if (Physics.Raycast(player.transform.position + Vector3.up * 0.1f, player.transform.up, out hit, headHeight, groundLayer))
-		{
-			float height = hit.point.y - player.transform.position.y - 0.12f;
-			return height;
-		}
+		//RaycastHit hit;
+		//if (Physics.Raycast(player.transform.position + Vector3.up * 0.1f, player.transform.up, out hit, headHeight, groundLayer))
+		//{
+		//	float height = hit.point.y - player.transform.position.y - 0.12f;
+		//	return height;
+		//}
 
 		return headHeight;
 	}

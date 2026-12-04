@@ -1,4 +1,6 @@
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using System.Threading;
 using UnityEngine;
 
 public class Fluger : MonoBehaviour
@@ -20,13 +22,15 @@ public class Fluger : MonoBehaviour
 	public bool isTeleporting = false;
 	public bool isPermanent = false;
 
+	private CancellationTokenSource _cancelation;
+	private Transform trackingPoint;
 	float time = 0;
-
 
 	private void Start()
 	{
 		PermanentTeleportLight.intensity = 0;
-	}
+        ArtefactTrack();
+    }
 
 
 	private void Update()
@@ -35,7 +39,14 @@ public class Fluger : MonoBehaviour
 
 		teleportation.Update();
 
-		if (Input.GetMouseButtonDown(0) && !isPermanent)
+		if(trackingPoint != null)
+		{
+			weathervane.WindDirection = trackingPoint.position - transform.position;
+		}
+		else
+            trackingPoint = ArtefactGenerateManager.instance.GetClosestArtefact(transform.position);
+
+        if (Input.GetMouseButtonDown(0) && !isPermanent)
 		{
 			transform.DOKill();
 			transform.DOLocalRotate(TeleportHandRotation, 0.4f).SetEase(Ease.InOutSine);
@@ -82,9 +93,22 @@ public class Fluger : MonoBehaviour
 		}
 	}
 
+    private async UniTask ArtefactTrack()
+    {
+		_cancelation = new CancellationTokenSource();
+		while (!_cancelation.IsCancellationRequested)
+		{
+			trackingPoint = ArtefactGenerateManager.instance.GetClosestArtefact(transform.position);
+			await UniTask.Delay(1500);
+		}
+	}
 
-	private void PermanentTeleporting()
+    private void PermanentTeleporting()
 	{
 		Player.position = permanentTeleportPosition.position;
 	}
+    private void OnDestroy()
+    {
+		_cancelation?.Cancel();
+    }
 }

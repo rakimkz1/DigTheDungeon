@@ -14,8 +14,16 @@ public class ArtefactGenerateManager : MonoBehaviour
     public int artefactMinCount;
     public AnimationCurve costCurve;
     public AnimationCurve countCurve;
+    public List<Transform> ArtefactsPosition;
+
+    public static ArtefactGenerateManager instance;
 
     private int artefactCount;
+
+    private void Awake()
+    {
+        instance = this;
+    }
     private void Start()
     {
         artefactCount = UnityEngine.Random.Range(artefactMinCount, artefactMaxCount);
@@ -87,12 +95,23 @@ public class ArtefactGenerateManager : MonoBehaviour
 
             Vector3 localPosition = new(UnityEngine.Random.Range(0f, sizeX) * cellSize,height * cellSize,UnityEngine.Random.Range(0f, SizeZ) * cellSize);
 
-            Instantiate(
-                selectedArtefact.ArtefactPrefab,
-                transform.TransformPoint(localPosition),
-                Quaternion.identity,
-                transform);
+            GameObject target = Instantiate(selectedArtefact.ArtefactPrefab,transform.TransformPoint(localPosition),Quaternion.identity,transform);
+            ArtefactsPosition.Add(target.transform);
         }
+    }
+    public Transform GetClosestArtefact(Vector3 pos)
+    {
+        float min = float.MaxValue;
+        for (int i = 0; i < ArtefactsPosition.Count; i++)
+        {
+            min = Mathf.Min(min, (ArtefactsPosition[i].position - pos).sqrMagnitude);
+        }
+        for(int i = 0; i < ArtefactsPosition.Count; i++)
+        {
+            if ((ArtefactsPosition[i].position - pos).sqrMagnitude == min)
+                return ArtefactsPosition[i];
+        }
+        return ArtefactsPosition[0];
     }
 }
 [Serializable]
