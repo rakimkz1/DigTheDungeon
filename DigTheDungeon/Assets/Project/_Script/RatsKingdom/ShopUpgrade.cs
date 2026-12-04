@@ -79,7 +79,7 @@ public class ShopUpgrade : MonoBehaviour
 		if (MoneyManager.instance.SpendCash(CostIncreaseCosts[CostIncreaseLevel]))
 		{
 			CostIncreaseLevel++;
-			Auction.CostMultiplier = CostIncreaseByLevel[DistanceLevel];
+			Auction.CostMultiplier = CostIncreaseByLevel[CostIncreaseLevel];
 		}
 	}
 
