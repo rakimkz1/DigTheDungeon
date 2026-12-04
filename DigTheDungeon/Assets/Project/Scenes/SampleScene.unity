@@ -263,6 +263,9 @@ MonoBehaviour:
     count: 1
   - type: 4
     count: 1
+  quoteLevel: {fileID: 0}
+  quoteText: {fileID: 0}
+  quoteContent: []
   currentQuote: 0
 --- !u!4 &164266645
 Transform:
@@ -2944,6 +2947,34 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3685939015923866045, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685939015923866045, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685939015923866045, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1143148740}
+    - target: {fileID: 3685939015923866045, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685939015923866045, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ExitRatKingdom
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685939015923866045, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Seller, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685939015923866045, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3761117147266474741, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4981,6 +5012,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  ArtefactsPosition: []
 --- !u!4 &1922024348
 Transform:
   m_ObjectHideFlags: 0

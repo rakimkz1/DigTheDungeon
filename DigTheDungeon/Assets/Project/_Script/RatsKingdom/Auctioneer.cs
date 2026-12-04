@@ -15,7 +15,7 @@ public class Auctioneer : MonoBehaviour
 	private Vector3 initPos;
 
 
-	private void Start()
+	private void Awake()
 	{
 		initPos = transform.position;
 	}

@@ -16,6 +16,7 @@ public class Auction : MonoBehaviour
 	public Transform ShopButton;
 
 	public AuctionSlots AuctionSlots;
+	public float CostMultiplier;
 
 	public bool isAuctioning;
 
@@ -93,7 +94,7 @@ public class Auction : MonoBehaviour
 			
 			foreach (Auctioneer a in auctioneers)
 			{
-				a.GetPrice(AuctionSlots.slots[0].valuable);
+				a.GetPrice((int)(AuctionSlots.slots[0].valuable * CostMultiplier));
 			}
 			float t = 0;
 
