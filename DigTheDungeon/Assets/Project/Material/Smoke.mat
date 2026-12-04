@@ -13,12 +13,13 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _COLORADDSUBDIFF_ON
+  - _EMISSION
   - _FADING_ON
   - _SOFTPARTICLES_ON
   - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords:
   - _FLIPBOOKBLENDING_OFF
-  m_LightmapFlags: 4
+  m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 1
   m_CustomRenderQueue: 3000
@@ -137,11 +138,11 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0.7919714, g: 0.7905661, b: 1, a: 0.043137256}
+    - _BaseColor: {r: 0.7919714, g: 0.7905661, b: 1, a: 0.039215688}
     - _BaseColorAddSubDiff: {r: 1, g: 0, b: 0, a: 0}
     - _CameraFadeParams: {r: 0.77, g: 1.2499999, b: 0, a: 0}
-    - _Color: {r: 0.7919714, g: 0.7905661, b: 1, a: 0.043137256}
-    - _EmissionColor: {r: 4.45362, g: 4.45362, b: 4.45362, a: 1}
+    - _Color: {r: 0.7919714, g: 0.7905661, b: 1, a: 0.039215688}
+    - _EmissionColor: {r: 3.1963947, g: 3.8897984, b: 4.043172, a: 1}
     - _SoftParticleFadeParams: {r: 0, g: 0.07751938, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

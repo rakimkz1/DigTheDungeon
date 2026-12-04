@@ -113,6 +113,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.59999996
     - _GlossyReflections: 1
+    - _Lightness: 181.5
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
