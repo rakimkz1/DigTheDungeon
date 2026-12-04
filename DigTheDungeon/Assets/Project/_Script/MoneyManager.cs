@@ -8,6 +8,8 @@ public class MoneyManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        MoneyStorage.moneyCount = 100000;
+        ShowCashCount();
     }
     public void AddMoney(int cash)
     {
