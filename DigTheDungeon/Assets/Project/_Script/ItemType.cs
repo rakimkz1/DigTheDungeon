@@ -19,5 +19,6 @@
     RingRed,
     Rock,
     Spoon,
-    Stick
+    Stick,
+    NoSellableItem
 }

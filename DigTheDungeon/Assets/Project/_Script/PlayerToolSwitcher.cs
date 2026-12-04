@@ -14,6 +14,9 @@ public class PlayerToolSwitcher : MonoBehaviour
     private bool isShovel = true;
     private bool isSwitching = false;
 
+    public bool isCanShovel = true;
+    public bool isCanFluger = true;
+
     private void Start()
     {
         playerDick.isOnHand = true;
@@ -21,16 +24,16 @@ public class PlayerToolSwitcher : MonoBehaviour
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.R) && isSwitching == false)
+        if (Input.GetKeyDown(KeyCode.Q) && isSwitching == false)
         {
-            if (isShovel)
+            if (isShovel && isCanFluger)
                 ToFluger();
-            else
+            else if (isCanShovel)
                 ToShovel();
         }
     }
 
-    private void ToShovel()
+    public void ToShovel()
     {
         flugerController.isOnHand = false;
         playerDick.isOnHand = true;
@@ -51,7 +54,7 @@ public class PlayerToolSwitcher : MonoBehaviour
         sequence.Play();
     }
 
-    private void ToFluger()
+    public void ToFluger()
     {
         flugerController.isOnHand = true;
         playerDick.isOnHand = false;

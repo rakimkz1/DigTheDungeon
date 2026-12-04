@@ -7,10 +7,14 @@ public class Artefact : MonoBehaviour, IInteractable
     public float carveThroushold;
     public ItemType itemType;
 
+    public string PlotKey;
+
     public void Interact()
     {
         if (CheckThrousHold() && !PlayerInventary.instance.IsFull())
         {
+            if (NoSellableObject()) { return; }
+
             PlayerInventary.instance.AddItem(itemType);
             RemoveArtefact();
         }
@@ -35,4 +39,17 @@ public class Artefact : MonoBehaviour, IInteractable
             return true;
         return false;
     }
+
+    private bool NoSellableObject()
+    {
+        if (itemType == ItemType.NoSellableItem)
+        {
+			PlotMachine.Instance.GoNext(PlotKey);
+			Destroy(gameObject);
+            return true;
+		}
+
+		PlotMachine.Instance.GoNext("GetThing");
+		return false;
+	}
 }
