@@ -9,6 +9,7 @@ public class PlayersDick : MonoBehaviour
     public float dickRadius = 1f;
     public LayerMask dickMask;
 
+    public bool isOnHand;
     private Camera mainCamera;
     private bool isDickable = true;
 
@@ -19,6 +20,8 @@ public class PlayersDick : MonoBehaviour
     }
     private void Update()
     {
+        if (!isOnHand)
+            return;
         if(Input.GetMouseButtonDown(0) && isDickable)
         {
             DickHole();
