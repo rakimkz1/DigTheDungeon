@@ -2287,6 +2287,16 @@ Transform:
   - {fileID: 695884678}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 37.537, z: 0}
+--- !u!1 &768937581 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3744133877081091469, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+  m_PrefabInstance: {fileID: 1851018904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &768937582 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+  m_PrefabInstance: {fileID: 1851018904}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &775575791
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10409,6 +10419,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3948cc75c0aa4504a8f113897a5d685d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RatsKingdom
+--- !u!1001 &1851018904
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 785106142537113015}
+    m_Modifications:
+    - target: {fileID: 797784518864179116, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: stopAction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.08048
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650638188812647480, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744133877081091469, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_Name
+      value: Magic circle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744133877081091469, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e4f4122d70d385540ad9971c84b66d08, type: 3}
 --- !u!1001 &1889767263
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11358,6 +11433,14 @@ PrefabInstance:
       propertyPath: permanentTeleportPosition
       value: 
       objectReference: {fileID: 633691689}
+    - target: {fileID: 3972326047897103932, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
+      propertyPath: teleportPreporationEffect
+      value: 
+      objectReference: {fileID: 768937581}
+    - target: {fileID: 3972326047897103932, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
+      propertyPath: teleportation.teleportExplodeEffect
+      value: 
+      objectReference: {fileID: 3744133877081091469, guid: b6703c25c94dcb347936d3ccd214f081, type: 3}
     - target: {fileID: 4106447994856988094, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
       propertyPath: anim
       value: 
@@ -11366,6 +11449,14 @@ PrefabInstance:
       propertyPath: DickEffect
       value: 
       objectReference: {fileID: 1541352577665823825, guid: fd7461f990058f744aa0718bc3d0a3fd, type: 3}
+    - target: {fileID: 4106447994856988094, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
+      propertyPath: dickColdown
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4106447994856988094, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
+      propertyPath: dickDistance
+      value: 1.6
+      objectReference: {fileID: 0}
     - target: {fileID: 4126160096394652061, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -11448,7 +11539,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4126160096394652061, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 768937582}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7869262719297941370, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
       insertIndex: -1
@@ -11487,6 +11581,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc80046a1e0a5a44c94f4fb903c95a49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerToolSwitcher
+--- !u!4 &785106142537113015 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4126160096394652061, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
+  m_PrefabInstance: {fileID: 785106142537113007}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

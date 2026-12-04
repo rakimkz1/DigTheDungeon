@@ -19,7 +19,9 @@ public class Fluger : MonoBehaviour
 	[SerializeField] private Light PermanentTeleportLight;
 	[SerializeField] private float teleportLightMaxIntensity;
 
-	public bool isTeleporting = false;
+    public GameObject teleportPreporationEffect;
+
+    public bool isTeleporting = false;
 	public bool isPermanent = false;
 
 	private CancellationTokenSource _cancelation;
@@ -31,7 +33,6 @@ public class Fluger : MonoBehaviour
 		PermanentTeleportLight.intensity = 0;
         ArtefactTrack();
     }
-
 
 	private void Update()
 	{
@@ -65,6 +66,7 @@ public class Fluger : MonoBehaviour
 		{
 			weathervane.Activate();
 			isPermanent = true;
+			teleportPreporationEffect.SetActive(true);
 			time = 0;
 		}
 
@@ -79,7 +81,7 @@ public class Fluger : MonoBehaviour
 			{
 				isPermanent = false;
 				weathervane.Deactivate();
-				PermanentTeleportLight.intensity = 0;
+                PermanentTeleportLight.intensity = 0;
 
 				PermanentTeleporting();
 			}
@@ -88,7 +90,8 @@ public class Fluger : MonoBehaviour
 		if (Input.GetMouseButtonUp(1))
 		{
 			isPermanent = false;
-			weathervane.Deactivate();
+            teleportPreporationEffect.SetActive(false);
+            weathervane.Deactivate();
 			PermanentTeleportLight.intensity = 0;
 		}
 	}
@@ -106,8 +109,9 @@ public class Fluger : MonoBehaviour
     private void PermanentTeleporting()
 	{
 		Player.position = permanentTeleportPosition.position;
+		Instantiate(teleportation.teleportExplodeEffect, Player.position, Quaternion.identity);
 	}
-    private void OnDestroy()
+	private void OnDestroy()
     {
 		_cancelation?.Cancel();
     }

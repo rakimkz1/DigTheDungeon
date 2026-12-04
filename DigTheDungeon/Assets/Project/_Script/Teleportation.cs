@@ -24,7 +24,9 @@ public class Teleportation
 	[SerializeField] private float teleportOffset = 0.05f;
 	[SerializeField] private float ActivationTime = 0.2f;
 
-	private bool isAiming;
+    public GameObject teleportExplodeEffect;
+
+    private bool isAiming;
 	private bool hasValidPoint;
 
 	private Vector3 targetPoint;
@@ -146,12 +148,13 @@ public class Teleportation
 				Vector3.up * (characterController.height * 0.5f);
 
 			player.position += destination - currentFeet;
-
+			GameObject.Instantiate(teleportExplodeEffect, player.position, Quaternion.identity);
 			characterController.enabled = wasEnabled;
 		}
 		else
-		{
-			player.position = destination;
+        {
+            player.position = destination;
+            GameObject.Instantiate(teleportExplodeEffect, player.position, Quaternion.identity);
 		}
 	}
 
