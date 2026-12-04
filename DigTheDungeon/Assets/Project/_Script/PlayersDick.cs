@@ -8,6 +8,8 @@ public class PlayersDick : MonoBehaviour
     public float dickDistance = 3f;
     public float dickRadius = 1f;
     public LayerMask dickMask;
+    public GameObject DickEffect;
+    public Animator anim;
 
     public bool isOnHand;
     private Camera mainCamera;
@@ -41,6 +43,9 @@ public class PlayersDick : MonoBehaviour
         Physics.Raycast(new Ray(mainCamera.transform.position, mainCamera.transform.forward),out RaycastHit hit, dickDistance, dickMask);
         if(hit.collider != null)
         {
+            Instantiate(DickEffect, hit.point, Quaternion.identity);
+            anim.speed = 1f / dickColdown;
+            anim.Play("Sholver");
             GroundView.Instance.CarveHole(hit.point, dickRadius);
         }
     }

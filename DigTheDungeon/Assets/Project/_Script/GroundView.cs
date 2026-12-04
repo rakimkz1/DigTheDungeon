@@ -143,7 +143,7 @@ public class GroundView : MonoBehaviour
         if (!volume.InBounds(x, y, z)) return false;
 
         // Чтобы совпадало с видимой поверхностью точно, можно сравнивать с volume.IsoLevel вместо 0.
-        return volume.Raw[volume.Index(x, y, z)] > 0f;
+        return volume.Raw[volume.Index(x, y, z)] > 0.7f;
     }
 
     /// <summary>Перестроить весь мир (после ручной записи в Volume.Raw / Fill / загрузки сохранения).</summary>

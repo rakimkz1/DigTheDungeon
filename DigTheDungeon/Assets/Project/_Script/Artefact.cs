@@ -32,8 +32,15 @@ public class Artefact : MonoBehaviour, IInteractable
             return true;
         for(int i = 0; i < points.Length; i++)
         {
-            if (GroundView.Instance.IsPosInGround(points[i].position))
+            if (!GroundView.Instance.IsPosInGround(points[i].position))
+            {
+                Debug.DrawRay(points[i].position, Vector3.up * 10f, Color.green, 3f);
                 count++;
+            }
+            else
+            {
+                Debug.DrawRay(points[i].position, Vector3.up * 10f, Color.red, 3f);
+            }
         }
         if (count / points.Length >= carveThroushold)
             return true;
