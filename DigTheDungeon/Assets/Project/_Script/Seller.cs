@@ -1,37 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 public class Seller : MonoBehaviour, IInteractable
 {
-    public List<Price> priceList;
+    public CinemachineCamera camera;
+    public Animator animator;
+    public int sceneIndex;
     public void Interact()
     {
-        List<ItemType> items = PlayerInventary.instance.invetoryItem;
-
-        for(int i = 0; i < items.Count; i++)
-        {
-            int price = GetPrice(items[i]);
-            MoneyManager.instance.AddMoney(price);
-        }
+        AnimateCamera();
     }
 
-    private int GetPrice(ItemType itemType)
+    private void AnimateCamera()
     {
-        for(int i = 0; i < priceList.Count; i++)
-        {
-            if (priceList[i].type == itemType)
-            {
-                return priceList[i].price;
-            }
-        }
-        return -10000;
+        camera.Priority = 100;
+        animator.SetTrigger("EnterShop");
+        
     }
-
-    [Serializable]
-    public struct Price {
-        public ItemType type;
-        public int price;
+    public void ChangeScene()
+    {
+        SceneManager.LoadScene(sceneIndex);
     }
 }

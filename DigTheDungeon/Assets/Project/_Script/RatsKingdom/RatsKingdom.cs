@@ -16,6 +16,7 @@ public class RatsKingdom : MonoBehaviour
 		kingdom.gameObject.SetActive(false);
 		auction.gameObject.SetActive(false);
 		shop.gameObject.SetActive(false);
+		Show();
 	}
 
 

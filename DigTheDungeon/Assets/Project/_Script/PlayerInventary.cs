@@ -7,11 +7,10 @@ using UnityEngine.UI;
 public class PlayerInventary : MonoBehaviour
 {
     public int invertorySize;
-    public List<ItemType> invetoryItem;
     public List<GameObject> invetoryPanels;
     public List<Image> invetoryPanelImage;
 
-    public ArtefactSpriteList so_spriteList;
+    public ArtefactList so_spriteList;
     public static PlayerInventary instance;
     private int currentItemNumber = 0;
 
@@ -22,11 +21,13 @@ public class PlayerInventary : MonoBehaviour
     }
     private void Start()
     {
-        invetoryItem = new List<ItemType>();
-        for(int  i = 0; i < invertorySize; i++)
+        if(ItemStorage.items == null || ItemStorage.items.Count == 0)
         {
-            invetoryItem.Add(ItemType.Null);
-           
+            ItemStorage.items = new List<ItemType>();
+            for(int  i = 0; i < invertorySize; i++)
+            {
+                ItemStorage.items.Add(ItemType.Null);
+            }
         }
     }
 
@@ -37,9 +38,9 @@ public class PlayerInventary : MonoBehaviour
 
         for (int i = 0; i < invertorySize; i++)
         {
-            if (invetoryItem[i] == ItemType.Null)
+            if (ItemStorage.items[i] == ItemType.Null)
             {
-                invetoryItem[i] = item;
+                ItemStorage.items[i] = item;
                 ShowItem(i);
                 currentItemNumber++;
                 return true;
@@ -51,10 +52,14 @@ public class PlayerInventary : MonoBehaviour
     {
         invetoryPanels[index].SetActive(true);
         invetoryPanels[index].transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack).From(Vector3.zero);
-        invetoryPanelImage[index].sprite = so_spriteList.GetSpriteByItemType(invetoryItem[index]);
+        invetoryPanelImage[index].sprite = so_spriteList.GetSpriteByItemType(ItemStorage.items[index]).sprite;
     }
     public void HideItem(int index)
     {
         invetoryPanels[index].SetActive(false);
     }
+}
+public static class ItemStorage 
+{
+    public static List<ItemType> items = new();
 }

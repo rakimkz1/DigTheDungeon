@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-[CreateAssetMenu(fileName = "ArtefactSpriteList", menuName = "ScriptableObjects/ArtefactSpriteList", order = 1)]
-public class ArtefactSpriteList : ScriptableObject
+[CreateAssetMenu(fileName = "ArtefactList", menuName = "ScriptableObjects/ArtefactList", order = 1)]
+public class ArtefactList : ScriptableObject
 {
     public List<ArtefactSprite> artefactSprites = new List<ArtefactSprite>();
 
-    public Sprite GetSpriteByItemType(ItemType itemType)
+    public ArtefactSprite GetSpriteByItemType(ItemType itemType)
     {
         foreach (var artefactSprite in artefactSprites)
         {
             if (artefactSprite.itemType == itemType)
             {
-                return artefactSprite.sprite;
+                return artefactSprite;
             }
         }
         return null;
@@ -25,5 +25,6 @@ public class ArtefactSpriteList : ScriptableObject
     {
         public ItemType itemType;
         public Sprite sprite;
+        public int cost;
     }
 }

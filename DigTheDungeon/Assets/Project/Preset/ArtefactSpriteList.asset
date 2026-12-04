@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArtefactSpriteList
   artefactSprites:
   - itemType: 1
-    sprite: {fileID: 21300000, guid: a18a7c6e9b7c1484b88b2be6d81e413f, type: 3}
+    sprite: {fileID: 21300000, guid: 0c954365054c1a1439d6cd8162a5b33b, type: 3}
+    cost: 100
   - itemType: 2
-    sprite: {fileID: 21300000, guid: 92a3a381a49e77a4c9812f6250ce4306, type: 3}
+    sprite: {fileID: 21300000, guid: 06401baeea9e89847a75a2b73178dcda, type: 3}
+    cost: 500
   - itemType: 3
-    sprite: {fileID: 21300000, guid: e5880ee9ff571a14db1d2d3b4f43f40a, type: 3}
+    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
+    cost: 1500

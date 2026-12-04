@@ -44,7 +44,7 @@ public class AuctionSlots : MonoBehaviour
 		for (int i = slotObjects.Count; i < 3 && i < slots.Count; i++)
 		{
 			var obj = Instantiate(slotPrefab, slotTransform[i].position, Quaternion.identity, transform);
-			obj.GetComponent<Image>().sprite = slots[i].Sprite;
+			obj.GetComponent<Image>().sprite = slots[i].sprite;
 			slotObjects.Add(obj);
 		}
 	}
@@ -69,7 +69,7 @@ public class AuctionSlots : MonoBehaviour
 		if (slots.Count >= 3)
 		{
 			var obj = Instantiate(slotPrefab, slotTransform[3].position, Quaternion.identity, transform);
-			obj.GetComponent<Image>().sprite = slots[2].Sprite;
+			obj.GetComponent<Image>().sprite = slots[2].sprite;
 			slotObjects.Add(obj);
 		}
 

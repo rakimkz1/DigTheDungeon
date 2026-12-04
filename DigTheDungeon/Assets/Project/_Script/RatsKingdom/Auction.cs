@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,17 +22,24 @@ public class Auction : MonoBehaviour
 
 	public bool cancellWaiting = false;
 
+	public static Auction instance;
+	public ArtefactList artefactList;
 
+    private void Awake()
+    {
+        instance = this;
+    }
 
-	private void Start()
+    private void Start()
 	{
 		CdBar.fillAmount = 0;
-	}
+    }
 
-
-	[ContextMenu("StartAuction")]
+    [ContextMenu("StartAuction")]
 	public void StartAuction()
 	{
+        SetSlot();
+
 		if (Slots.Count == 0) return;
 
 		foreach (Slot slot in Slots)
@@ -44,7 +52,21 @@ public class Auction : MonoBehaviour
 		_ = AuctionLoop();
 	}
 
-	[ContextMenu("Sale")]
+    private void SetSlot()
+    {
+        for(int i = 0; i < ItemStorage.items.Count; i++)
+        {
+			Debug.Log(ItemStorage.items[i].ToString());
+            if (ItemStorage.items[i] != ItemType.Null)
+            {
+				var slot = artefactList.GetSpriteByItemType(ItemStorage.items[i]);
+                Slots.Add(new Slot(slot.cost, slot.itemType, slot.sprite));
+                ItemStorage.items[i] = ItemType.Null;
+            }
+        }
+    }
+
+    [ContextMenu("Sale")]
 	public void Sold()
 	{
 		bool isContinue = AuctionSlots.ReleaseLastSlot();
@@ -53,7 +75,7 @@ public class Auction : MonoBehaviour
 
 	public void BuySlot(int price)
 	{
-		//MoneyManager.instance.AddMoney(price);
+		MoneyManager.instance.AddMoney(price);
 
 		Debug.Log("BuyingSlot");
 		cancellWaiting = true;
@@ -144,6 +166,14 @@ public class Auction : MonoBehaviour
 public class Slot
 {
 	public int valuable;
-	public Sprite Sprite;
+	public ItemType itemType;
+	public Sprite sprite;
+
+    public Slot(int valuable, ItemType itemType, Sprite sprite)
+    {
+        this.valuable = valuable;
+        this.itemType = itemType;
+        this.sprite = sprite;
+    }
 }
 
