@@ -26,7 +26,7 @@ public class PlayerInventary : MonoBehaviour
             ItemStorage.items = new List<ItemType>();
             for(int  i = 0; i < invertorySize; i++)
             {
-                ItemStorage.items.Add(ItemType.Artefact1);
+                ItemStorage.items.Add(ItemType.Null);
             }
         }
     }

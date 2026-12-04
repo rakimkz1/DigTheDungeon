@@ -32,7 +32,7 @@ public class Auctioneer : MonoBehaviour
 		Sign.localPosition = Vector3.zero;
 		Sign.gameObject.SetActive(true);
 
-		Sign.DOMoveY(initPos.y + 60, 1).SetEase(Ease.OutElastic).OnComplete(() => { Sign.DOLocalMoveY(50, 1).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo); });
+		Sign.DOMoveY(initPos.y + 60, 1).SetEase(Ease.OutElastic).OnComplete(() => { Sign.DOLocalMoveY(5, 1).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo); });
 
 		return price;
 	}
@@ -47,6 +47,6 @@ public class Auctioneer : MonoBehaviour
 	public void BuySlot()
 	{
 		Auction.BuySlot(Price);
-		SitDawn();
+		//SitDawn();
 	}
 }

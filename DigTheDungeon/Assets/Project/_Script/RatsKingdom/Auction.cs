@@ -29,7 +29,7 @@ public class Auction : MonoBehaviour
         instance = this;
     }
 
-    private void Start()
+    private void OnEnable()
 	{
 		CdBar.fillAmount = 0;
         SetSlot();
