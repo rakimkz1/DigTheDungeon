@@ -68,6 +68,9 @@ public class PlotMachine : MonoBehaviour
 
 		await UniTask.WaitUntil(() => CurrentStageIndex == 3);
 
+		ShopInteraction.SetActive(true);
+		ShopSign.SetActive(true);
+
 		// SetActive True Shop
 		// Show Tip Images for Shovel and for Fluger 
 

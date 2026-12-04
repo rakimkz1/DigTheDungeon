@@ -73,3 +73,6 @@ MonoBehaviour:
   - itemType: 20
     sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
     cost: 100000
+  - itemType: 0
+    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
+    cost: 100000

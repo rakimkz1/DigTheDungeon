@@ -135,6 +135,8 @@ public class Auction : MonoBehaviour
 		CdBar.fillAmount = 0;
 		isAuctioning = false;
 
+		PlotMachine.Instance.GoNext("Sell");
+
 		BackButton.DOLocalMoveY(-453, 0.4f).SetEase(Ease.OutBack);
 		ShopButton.DOLocalMoveX(657, 0.6f).SetEase(Ease.OutBack);
 	}

@@ -56,7 +56,7 @@ public class PlayerInventary : MonoBehaviour
     {
         invetoryPanels[index].SetActive(true);
         invetoryPanels[index].transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack).From(Vector3.zero);
-        invetoryPanelImage[index].sprite = so_spriteList.GetSpriteByItemType(ItemStorage.items[index]).sprite;
+        invetoryPanelImage[index].sprite = so_spriteList.GetSpriteByItemType(ItemStorage.items[index]).sprite;  
     }
     public void HideItem(int index)
     {

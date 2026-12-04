@@ -34,6 +34,8 @@ public class RatsKingdom : MonoBehaviour
 		auction.gameObject.SetActive(true);
 		shop.gameObject.SetActive(false);
 
+		PlotMachine.Instance.GoNext("Auction");
+
 		isDoing = true;
 		kingdom.DOScale(1, 0.6f).SetEase(Ease.InOutBack).OnComplete(() => isDoing = false);
 	}
@@ -53,6 +55,8 @@ public class RatsKingdom : MonoBehaviour
 	public void ToShop()
 	{
 		if (isDoing) return;
+
+		PlotMachine.Instance.GoNext("ShopEntry");
 
 		shop.gameObject.SetActive(true);
 		isDoing = true;

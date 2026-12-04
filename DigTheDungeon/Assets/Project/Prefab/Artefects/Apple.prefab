@@ -107,7 +107,8 @@ MonoBehaviour:
   points: []
   cost: 0
   carveThroushold: 0
-  itemType: 0
+  itemType: 2
+  PlotKey: 
 --- !u!65 &983894497458218833
 BoxCollider:
   m_ObjectHideFlags: 0
