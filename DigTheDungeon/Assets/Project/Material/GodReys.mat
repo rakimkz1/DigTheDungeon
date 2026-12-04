@@ -21,7 +21,7 @@ Material:
   - _FLIPBOOKBLENDING_OFF
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_DoubleSidedGI: 1
   m_CustomRenderQueue: 3000
   stringTagMap:
     RenderType: Transparent
@@ -97,13 +97,13 @@ Material:
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
     - _BumpScale: 1
-    - _CameraFadingEnabled: 0
-    - _CameraFarFadeDistance: 2
-    - _CameraNearFadeDistance: 1
+    - _CameraFadingEnabled: 1
+    - _CameraFarFadeDistance: 0.84
+    - _CameraNearFadeDistance: 0.3
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _ColorMode: 1
-    - _Cull: 2
+    - _Cull: 0
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
@@ -140,9 +140,9 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 0.6026363, b: 0, a: 0.03529412}
     - _BaseColorAddSubDiff: {r: 1, g: 0, b: 0, a: 0}
-    - _CameraFadeParams: {r: 0, g: Infinity, b: 0, a: 0}
+    - _CameraFadeParams: {r: 0.3, g: 1.8518519, b: 0, a: 0}
     - _Color: {r: 1, g: 0.6026363, b: 0, a: 0.03529412}
-    - _EmissionColor: {r: 4.45362, g: 4.45362, b: 4.45362, a: 1}
+    - _EmissionColor: {r: 2.4335718, g: 2.4335718, b: 2.4335718, a: 1}
     - _SoftParticleFadeParams: {r: 0.19, g: 0.058788944, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
