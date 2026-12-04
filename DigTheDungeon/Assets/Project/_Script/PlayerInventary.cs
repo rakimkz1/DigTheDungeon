@@ -30,6 +30,10 @@ public class PlayerInventary : MonoBehaviour
             }
         }
     }
+    public bool IsFull()
+    {
+        return currentItemNumber == invertorySize;
+    }
 
     public bool AddItem(ItemType item)
     {

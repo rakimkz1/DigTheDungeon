@@ -15,10 +15,10 @@ MonoBehaviour:
   artefactSprites:
   - itemType: 1
     sprite: {fileID: 21300000, guid: 0c954365054c1a1439d6cd8162a5b33b, type: 3}
-    cost: 100
+    cost: 10000
   - itemType: 2
     sprite: {fileID: 21300000, guid: 06401baeea9e89847a75a2b73178dcda, type: 3}
-    cost: 500
+    cost: 100000
   - itemType: 3
     sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 1500
+    cost: 100000

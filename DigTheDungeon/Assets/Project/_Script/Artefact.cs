@@ -9,7 +9,7 @@ public class Artefact : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (CheckThrousHold())
+        if (CheckThrousHold() && !PlayerInventary.instance.IsFull())
         {
             PlayerInventary.instance.AddItem(itemType);
             RemoveArtefact();
