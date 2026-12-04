@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using DG.Tweening;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,7 @@ public class PlayerInventary : MonoBehaviour
     public List<GameObject> invetoryPanels;
     public List<Image> invetoryPanelImage;
 
+    public ArtefactSpriteList so_spriteList;
     public static PlayerInventary instance;
     private int currentItemNumber = 0;
 
@@ -20,10 +22,11 @@ public class PlayerInventary : MonoBehaviour
     }
     private void Start()
     {
-        invetoryItem = new List<ItemType>(invertorySize);
-        for(int i = 0; i < invertorySize; i++)
+        invetoryItem = new List<ItemType>();
+        for(int  i = 0; i < invertorySize; i++)
         {
-            invetoryPanels[i].SetActive(true);
+            invetoryItem.Add(ItemType.Null);
+           
         }
     }
 
@@ -32,19 +35,26 @@ public class PlayerInventary : MonoBehaviour
         if (currentItemNumber == invertorySize)
             return false;
 
-        for (int i = 0; i < invetoryItem.Count; i++)
+        for (int i = 0; i < invertorySize; i++)
         {
-            if (invetoryItem[i] == null)
+            if (invetoryItem[i] == ItemType.Null)
             {
                 invetoryItem[i] = item;
+                ShowItem(i);
                 currentItemNumber++;
                 return true;
             }
         }
         return false;
     }
-}
-public enum ItemType
-{
-    Artefact1
+    public void ShowItem(int index)
+    {
+        invetoryPanels[index].SetActive(true);
+        invetoryPanels[index].transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack).From(Vector3.zero);
+        invetoryPanelImage[index].sprite = so_spriteList.GetSpriteByItemType(invetoryItem[index]);
+    }
+    public void HideItem(int index)
+    {
+        invetoryPanels[index].SetActive(false);
+    }
 }

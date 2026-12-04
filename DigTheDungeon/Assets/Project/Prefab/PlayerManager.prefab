@@ -146,7 +146,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayersDick
   dickColdown: 1
   dickDistance: 3
-  dickRadius: 1
+  dickRadius: 0.1
   dickMask:
     serializedVersion: 2
     m_Bits: 64
@@ -164,6 +164,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventary
   invertorySize: 3
   invetoryItem: 
+  invetoryPanels: []
+  invetoryPanelImage: []
 --- !u!114 &916112187595652651
 MonoBehaviour:
   m_ObjectHideFlags: 0

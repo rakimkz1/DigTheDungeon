@@ -23,6 +23,8 @@ public class Artefact : MonoBehaviour, IInteractable
     private bool CheckThrousHold()
     {
         int count = 0;
+        if (points.Length == 0)
+            return true;
         for(int i = 0; i < points.Length; i++)
         {
             if (!GroundView.Instance.IsPosInGround(points[i].position))

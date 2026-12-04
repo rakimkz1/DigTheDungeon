@@ -7,6 +7,7 @@ public class ArtefactGenerateManager : MonoBehaviour
     public int sizeX;
     public int sizeY;
     public int SizeZ;
+    public float cellSize;
     public List<ArtefactDate> artefactDates = new();
 
     public int artefactMaxCount;
@@ -84,10 +85,7 @@ public class ArtefactGenerateManager : MonoBehaviour
             if (selectedArtefact == null)
                 continue;
 
-            Vector3 localPosition = new(
-                UnityEngine.Random.Range(0f, sizeX),
-                height,
-                UnityEngine.Random.Range(0f, SizeZ));
+            Vector3 localPosition = new(UnityEngine.Random.Range(0f, sizeX) * cellSize,height * cellSize,UnityEngine.Random.Range(0f, SizeZ) * cellSize);
 
             Instantiate(
                 selectedArtefact.ArtefactPrefab,
