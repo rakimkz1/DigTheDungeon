@@ -1,5 +1,5 @@
-﻿using Cysharp.Threading.Tasks;
-using System.Threading.Tasks;
+﻿using Assets.Scripts;
+using Cysharp.Threading.Tasks;  
 using UnityEngine;
 
 public class PlayersDick : MonoBehaviour
@@ -10,6 +10,7 @@ public class PlayersDick : MonoBehaviour
     public LayerMask dickMask;
     public GameObject DickEffect;
     public Animator anim;
+    public AudioData[] digAudioList;
 
     public bool isOnHand;
     private Camera mainCamera;
@@ -41,6 +42,8 @@ public class PlayersDick : MonoBehaviour
     private void DickHole()
     {
         Physics.Raycast(new Ray(mainCamera.transform.position, mainCamera.transform.forward),out RaycastHit hit, dickDistance, dickMask);
+        int randomIndex = Random.Range(0, digAudioList.Length);
+        AudioManager.instance.PlayOneShoot(digAudioList[randomIndex]);
         if(hit.collider != null)
         {
             Instantiate(DickEffect, hit.point, Quaternion.identity);
