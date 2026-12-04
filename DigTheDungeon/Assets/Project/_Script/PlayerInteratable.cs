@@ -10,11 +10,13 @@ public class PlayerInteratable : MonoBehaviour
     private bool isInteractable = true;
     private Camera mainCamera;
 
+    private PlayerManager playerManager;
     private IInteractable interactObject;
 
     private void Start()
     {
         mainCamera = Camera.main;
+        playerManager = GetComponent<PlayerManager>();
     }
     private void Update()
     {
@@ -24,7 +26,7 @@ public class PlayerInteratable : MonoBehaviour
 
     private void Activate()
     {
-        if(isInteractable && Input.GetKeyDown(KeyCode.E) && interactObject != null)
+        if(isInteractable && !playerManager.isPause && Input.GetKeyDown(KeyCode.E) && interactObject != null)
         {
             interactObject.Interact();
             InteractColdown();

@@ -16,7 +16,6 @@ public class RatsKingdom : MonoBehaviour
 		kingdom.gameObject.SetActive(false);
 		auction.gameObject.SetActive(false);
 		shop.gameObject.SetActive(false);
-		Show();
 	}
 
 
@@ -25,7 +24,8 @@ public class RatsKingdom : MonoBehaviour
 	{
 		if (isDoing) return;
 
-		kingdom.localScale = Vector3.zero;
+		Cursor.lockState = CursorLockMode.None;
+        kingdom.localScale = Vector3.zero;
 
 		auction.transform.position = Vector3.zero;
 		shop.transform.position = Vector3.left * 2120;
@@ -43,7 +43,8 @@ public class RatsKingdom : MonoBehaviour
 	{
 		if (isDoing) return;
 
-		isDoing = true;
+		Cursor.lockState = CursorLockMode.Locked;
+        isDoing = true;
 		kingdom.DOScale(0, 0.6f).SetEase(Ease.InOutBack).OnComplete(() => { kingdom.gameObject.SetActive(false); isDoing = false; });
 		
 	}

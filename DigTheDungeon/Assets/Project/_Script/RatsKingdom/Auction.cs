@@ -2,7 +2,6 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,22 +32,20 @@ public class Auction : MonoBehaviour
     private void Start()
 	{
 		CdBar.fillAmount = 0;
+        SetSlot();
+        if (Slots.Count == 0) return;
+
+        foreach (Slot slot in Slots)
+        {
+            AuctionSlots.AddSlot(slot);
+        }
+
+        Slots.Clear();
     }
 
     [ContextMenu("StartAuction")]
 	public void StartAuction()
 	{
-        SetSlot();
-
-		if (Slots.Count == 0) return;
-
-		foreach (Slot slot in Slots)
-		{
-			AuctionSlots.AddSlot(slot);
-		}
-
-		Slots.Clear();
-
 		_ = AuctionLoop();
 	}
 

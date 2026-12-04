@@ -28,7 +28,7 @@ public class AuctionSlots : MonoBehaviour
 		{
 			ind = slots.IndexOf(slot);
 		}
-
+		ItemStorage.items[ind] = ItemType.Null;
 		slots.RemoveAt(ind);
 		RemoveLastObject();
 
@@ -43,8 +43,9 @@ public class AuctionSlots : MonoBehaviour
 	{
 		for (int i = slotObjects.Count; i < 3 && i < slots.Count; i++)
 		{
-			var obj = Instantiate(slotPrefab, slotTransform[i].position, Quaternion.identity, transform);
+			var obj = Instantiate(slotPrefab, slotTransform[i].position, Quaternion.identity, slotTransform[i]);
 			obj.GetComponent<Image>().sprite = slots[i].sprite;
+			obj.transform.localPosition = Vector3.zero;
 			slotObjects.Add(obj);
 		}
 	}

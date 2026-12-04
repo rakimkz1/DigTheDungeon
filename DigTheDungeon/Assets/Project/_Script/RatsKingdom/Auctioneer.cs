@@ -8,7 +8,8 @@ public class Auctioneer : MonoBehaviour
 	public TextMeshProUGUI SignText;
 	public Auction Auction;
 
-	public int spread = 4;
+	public float maxScale = 1.8f;
+	public float minScale = 0.4f;
 	public int Price;
 
 	private Vector3 initPos;
@@ -21,7 +22,7 @@ public class Auctioneer : MonoBehaviour
 
 	public int GetPrice(int valuable)
 	{
-		int price = Random.Range(valuable - spread, valuable + spread);
+		int price = Random.Range(Mathf.RoundToInt(valuable * minScale), Mathf.RoundToInt(valuable * maxScale));
 		price = Mathf.Max(price, 1);
 		Price = price;
 
@@ -46,6 +47,6 @@ public class Auctioneer : MonoBehaviour
 	public void BuySlot()
 	{
 		Auction.BuySlot(Price);
-		//SitDawn();
+		SitDawn();
 	}
 }
