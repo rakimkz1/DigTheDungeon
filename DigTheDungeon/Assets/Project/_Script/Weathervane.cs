@@ -16,13 +16,22 @@ public class Weathervane : MonoBehaviour
 	[SerializeField] private float wobbleDamping = 4f;
 	[SerializeField] private float maxWobble = 15f;
 
+	[Header("Spin")]
+	[SerializeField] private float maxSpinSpeed = 720f;
+	[SerializeField] private float spinAcceleration = 180f;
+	[SerializeField] private float spinDamping = 2f;
+	[SerializeField] private float spinDirection = 1f;
+
 	private float currentYaw;
 	private float angularVelocity;
 
 	private float currentWobble;
 	private float wobbleVelocity;
-
 	private float previousAngularVelocity;
+
+	private float spinAngle;
+	private float currentSpinSpeed;
+	private bool isSpinning;
 
 	private void Start()
 	{
@@ -33,6 +42,13 @@ public class Weathervane : MonoBehaviour
 	{
 		UpdateRotation();
 		UpdateWobble();
+		UpdateSpin();
+
+		transform.localRotation = Quaternion.Euler(
+			currentWobble,
+			currentYaw + spinAngle,
+			-currentWobble * 0.5f
+		);
 	}
 
 	private void UpdateRotation()
@@ -54,18 +70,12 @@ public class Weathervane : MonoBehaviour
 
 		float difference = Mathf.DeltaAngle(currentYaw, targetYaw);
 
-		// Spring physics
-		float acceleration = difference * rotationStiffness
-						  - angularVelocity * rotationDamping;
+		float acceleration =
+			difference * rotationStiffness
+			- angularVelocity * rotationDamping;
 
 		angularVelocity += acceleration * Time.deltaTime;
 		currentYaw += angularVelocity * Time.deltaTime;
-
-		transform.localRotation = Quaternion.Euler(
-			currentWobble,
-			currentYaw,
-			-currentWobble * 0.5f
-		);
 	}
 
 	private void UpdateWobble()
@@ -88,6 +98,50 @@ public class Weathervane : MonoBehaviour
 
 		wobbleVelocity += acceleration * Time.deltaTime;
 		currentWobble += wobbleVelocity * Time.deltaTime;
+	}
+
+	private void UpdateSpin()
+	{
+		if (isSpinning)
+		{
+			currentSpinSpeed = Mathf.MoveTowards(
+				currentSpinSpeed,
+				maxSpinSpeed,
+				spinAcceleration * Time.deltaTime
+			);
+		}
+		else
+		{
+			// Exponential damping: speed gradually approaches zero.
+			currentSpinSpeed *= Mathf.Exp(
+				-spinDamping * Time.deltaTime
+			);
+
+			if (Mathf.Abs(currentSpinSpeed) < 0.1f)
+				currentSpinSpeed = 0f;
+		}
+
+		spinAngle += currentSpinSpeed * spinDirection * Time.deltaTime;
+
+		spinAngle = Mathf.Repeat(spinAngle, 360f);
+	}
+
+	// Activate spinning
+	public void Activate()
+	{
+		isSpinning = true;
+	}
+
+	// Deactivate spinning
+	public void Deactivate()
+	{
+		isSpinning = false;
+	}
+
+	// Directly control spinning state
+	public void SetSpinning(bool value)
+	{
+		isSpinning = value;
 	}
 
 	public void SetWindDirection(Vector3 direction)

@@ -22,6 +22,7 @@ public class Teleportation
 	[SerializeField] private LayerMask groundMask;
 	[SerializeField] private float maxSlopeAngle = 45f;
 	[SerializeField] private float teleportOffset = 0.05f;
+	[SerializeField] private float ActivationTime = 0.2f;
 
 	private bool isAiming;
 	private bool hasValidPoint;
@@ -29,24 +30,29 @@ public class Teleportation
 	private Vector3 targetPoint;
 	private Vector3 targetNormal;
 
+	private float time;
+
 	public void Update()
 	{
 		if (Input.GetMouseButtonDown(0))
 		{
 			isAiming = true;
 			lineRenderer.enabled = true;
+			time = 0;
 		}
 
 		if (isAiming && Input.GetMouseButton(0))
 		{
 			UpdateArc();
+
+			time += Time.deltaTime;
 		}
 
 		if (Input.GetMouseButtonUp(0) && isAiming)
 		{
 			UpdateArc();
 
-			if (hasValidPoint)
+			if (hasValidPoint && time >= ActivationTime)
 				Teleport();
 
 			StopAiming();
@@ -153,6 +159,7 @@ public class Teleportation
 	{
 		isAiming = false;
 		hasValidPoint = false;
+		time = 0;
 
 		lineRenderer.enabled = false;
 		teleportMarker.SetActive(false);
