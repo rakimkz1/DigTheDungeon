@@ -12564,7 +12564,7 @@ MonoBehaviour:
   arterfact4Level:
   - ArtefactPrefab: {fileID: 1671117110257095208, guid: 2ded63437d2725c478325227762640f4, type: 3}
   - ArtefactPrefab: {fileID: 3089667908217097082, guid: 79784c14bba901044bb2bd734e389ea2, type: 3}
-  artefactNumber: 0c000000080000000500000001000000
+  artefactNumber: 140000000e0000000900000001000000
   artefactMaxCount: 50
   artefactMinCount: 35
   costCurve:

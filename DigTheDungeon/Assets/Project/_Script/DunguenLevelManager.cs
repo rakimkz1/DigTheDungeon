@@ -62,8 +62,8 @@ public class DunguenLevelManager : MonoBehaviour
     }
     public Vector2 GetLevelRange(int level)
     {
-        float min = Vector3.Lerp(highestPoint.position, lowestPoint.position, dungionLevels[level].lowPoint).y;
-        float max = Vector3.Lerp(highestPoint.position, lowestPoint.position, dungionLevels[level].highPoint).y;
+        float min = Vector3.Lerp(highestPoint.position, lowestPoint.position, 1 - dungionLevels[level].lowPoint).y;
+        float max = Vector3.Lerp(highestPoint.position, lowestPoint.position, 1 - dungionLevels[level].highPoint).y;
         return new Vector2(min, max);
     }
 

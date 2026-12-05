@@ -40,7 +40,7 @@ public class ArtefactGenerateManager : MonoBehaviour
             Vector2 range = DunguenLevelManager.instance.GetLevelRange(i);
             for(int j = 0; j < artefactNumber[i]; j++)
             {
-                Vector3 localPosition = new(UnityEngine.Random.Range(0f, sizeX) * cellSize, UnityEngine.Random.Range(range.x, range.y), UnityEngine.Random.Range(0f, SizeZ) * cellSize);
+                Vector3 localPosition = new(UnityEngine.Random.Range(0f, sizeX) * cellSize, UnityEngine.Random.Range(range.x, range.y) + sizeY * cellSize, UnityEngine.Random.Range(0f, SizeZ) * cellSize);
                 GameObject target = Instantiate(GetRandomArtefact(i), transform.TransformPoint(localPosition), Quaternion.LookRotation(UnityEngine.Random.onUnitSphere), transform);
                 ArtefactsPosition.Add(target.transform);
             }
