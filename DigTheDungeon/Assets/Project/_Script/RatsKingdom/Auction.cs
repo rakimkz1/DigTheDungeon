@@ -1,3 +1,4 @@
+using Assets.Scripts;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
@@ -24,6 +25,10 @@ public class Auction : MonoBehaviour
 
 	public static Auction instance;
 	public ArtefactList artefactList;
+
+	public AudioData preparingSound;
+
+	public AudioData sucessSound;
 
     private void Awake()
     {
@@ -77,6 +82,7 @@ public class Auction : MonoBehaviour
 
 		Debug.Log("BuyingSlot");
 		cancellWaiting = true;
+		AudioManager.instance.PlayOneShoot(sucessSound);
 	}
 
 
@@ -91,7 +97,9 @@ public class Auction : MonoBehaviour
 		while (!isDone)
 		{
 			List<Auctioneer> auctioneers = GetRandomAuctioneers(AuctioneerList, 8);
-			
+
+			AudioManager.instance.PlayOneShoot(preparingSound);
+
 			foreach (Auctioneer a in auctioneers)
 			{
 				a.GetPrice((int)(AuctionSlots.slots[0].valuable * CostMultiplier));

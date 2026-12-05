@@ -43,11 +43,11 @@ public class PlayersDick : MonoBehaviour
     {
         Physics.Raycast(new Ray(mainCamera.transform.position, mainCamera.transform.forward),out RaycastHit hit, dickDistance, dickMask);
         int randomIndex = Random.Range(0, digAudioList.Length);
-        AudioManager.instance.PlayOneShoot(digAudioList[randomIndex]);
         if(hit.collider != null)
         {
             Instantiate(DickEffect, hit.point, Quaternion.identity);
             anim.speed = 1f / dickColdown;
+            AudioManager.instance.PlayOneShoot(digAudioList[randomIndex]);
             anim.Play("Sholver");
             GroundView.Instance.CarveHole(hit.point, dickRadius);
         }

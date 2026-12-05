@@ -1,4 +1,7 @@
+using Assets.Scripts;
+using Cysharp.Threading.Tasks;
 using System;
+using System.Threading;
 using UnityEngine;
 
 [Serializable]
@@ -11,11 +14,15 @@ public class HeadSimulation
 
 	public Vector2 NoiseStrength;   // noise amplitude when standing
 	public LayerMask groundLayer;
+	public AudioData[] floorStep;
+	public AudioData[] groundStep;
+	public float stepSpeed;
 
 	private PlayerManager player;	// basic class
 	private Rigidbody rb;
 	private Transform head;	
-	private Transform cameraPivot;	
+	private Transform cameraPivot;
+	private CancellationTokenSource _cancel;
 
 	private Vector3 velocity = Vector3.zero;    // camera velocity 
 
@@ -31,11 +38,36 @@ public class HeadSimulation
 		rb = player.rigidbody;
 		cameraPivot = player.cameraPivot;
 		head = player.head;
+        FootStepSound();
 
 		headHeight = head.localPosition.y;
 	}
 
-	public void Update()
+    private async void FootStepSound()
+    {
+		_cancel = new CancellationTokenSource();
+		while (!_cancel.IsCancellationRequested)
+		{
+			await UniTask.Delay((int)(stepSpeed * 1000f));
+			if (velocity.sqrMagnitude < 0.1f)
+				continue;
+			if(Physics.Raycast(new Ray(head.position, Vector3.down), out RaycastHit hit, 2f, groundLayer))
+			{
+				if (hit.collider != null && hit.collider.tag == "Ground")
+				{
+					int random = UnityEngine.Random.Range(0, groundStep.Length);
+					AudioManager.instance.PlayOneShoot(groundStep[random]);
+				}
+				else
+				{
+					int random = UnityEngine.Random.Range(0, floorStep.Length);
+					AudioManager.instance.PlayOneShoot(floorStep[random]);
+				}
+			}
+		}
+    }
+
+    public void Update()
 	{
 		float height = Sitting();
 
@@ -75,7 +107,7 @@ public class HeadSimulation
 
 		Gizmos.color = Color.yellow;
 		Gizmos.DrawSphere(head.position, 0.1f);
-		Gizmos.DrawLine(head.position, SittingPos);
+		Gizmos.DrawLine	(head.position, SittingPos);
 		Gizmos.DrawSphere(SittingPos, 0.1f);
 	}
 

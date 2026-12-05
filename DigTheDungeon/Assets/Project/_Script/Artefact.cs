@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts;
+using UnityEngine;
 
 public class Artefact : MonoBehaviour, IInteractable
 {
@@ -7,6 +8,7 @@ public class Artefact : MonoBehaviour, IInteractable
     public float carveThroushold;
     public ItemType itemType;
 
+    public AudioData pickUpSound;
     public string PlotKey;
 
     public void Interact()
@@ -21,6 +23,7 @@ public class Artefact : MonoBehaviour, IInteractable
     }
     private void RemoveArtefact()
     {
+        AudioManager.instance.PlayOneShoot(pickUpSound);
         ArtefactGenerateManager.instance.ArtefactsPosition.Remove(transform);
         Destroy(gameObject);
     }
