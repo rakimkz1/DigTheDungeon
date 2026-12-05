@@ -1341,6 +1341,11 @@ MonoBehaviour:
   m_ChildScaleWidth: 1
   m_ChildScaleHeight: 1
   m_ReverseArrangement: 0
+--- !u!4 &298423193 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5351588640651273013, guid: 11448920eb59c6744a4605bfecc3b793, type: 3}
+  m_PrefabInstance: {fileID: 785106142537113007}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &301327186
 GameObject:
   m_ObjectHideFlags: 0
@@ -2163,6 +2168,7 @@ MonoBehaviour:
   - highPoint: 0.3
     lowPoint: 0
     diggingHardness: 20
+  playerPos: {fileID: 298423193}
 --- !u!4 &484939339
 Transform:
   m_ObjectHideFlags: 0
@@ -10525,9 +10531,25 @@ PrefabInstance:
       value: ToAuction
       objectReference: {fileID: 0}
     - target: {fileID: 3917586109412364737, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: sucessSound.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 9186f395f817d3f45b91a1f8c7263ecc, type: 3}
+    - target: {fileID: 3917586109412364737, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: StartAuctionButton
       value: 
       objectReference: {fileID: 959182049}
+    - target: {fileID: 3917586109412364737, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: sucessSound.volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3917586109412364737, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: preparingSound.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0a6720c2788875d499eaf9f3539513a0, type: 3}
+    - target: {fileID: 3917586109412364737, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: preparingSound.volume
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4098786694304218909, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -10580,6 +10602,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 1143148740}
+    - target: {fileID: 5978073327738592254, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6330341907193798599, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: m_SizeDelta.y
       value: 217.3095
@@ -10596,6 +10622,10 @@ PrefabInstance:
       propertyPath: descriptionText
       value: 
       objectReference: {fileID: 1498358763}
+    - target: {fileID: 6778756879210439355, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7399051468913925561, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -10763,11 +10793,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3022925495965252114, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1901933108}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8394620045893511966, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1255856014}
   m_SourcePrefab: {fileID: 100100000, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
 --- !u!1 &1255856010 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7399051468913925561, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+  m_PrefabInstance: {fileID: 1255856009}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1255856011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8394620045893511966, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
   m_PrefabInstance: {fileID: 1255856009}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1255856012 stripped
@@ -10786,6 +10824,28 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3022925495965252114, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
   m_PrefabInstance: {fileID: 1255856009}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1255856014
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1255856011}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 282994d5277d4d141a47ac237f201c56, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1292021782
 GameObject:
   m_ObjectHideFlags: 0
@@ -13909,7 +13969,7 @@ MonoBehaviour:
   arterfact4Level:
   - ArtefactPrefab: {fileID: 1671117110257095208, guid: 2ded63437d2725c478325227762640f4, type: 3}
   - ArtefactPrefab: {fileID: 3089667908217097082, guid: 79784c14bba901044bb2bd734e389ea2, type: 3}
-  artefactNumber: 140000000e0000000900000001000000
+  artefactNumber: 23000000140000000e00000002000000
   artefactMaxCount: 50
   artefactMinCount: 35
   costCurve:

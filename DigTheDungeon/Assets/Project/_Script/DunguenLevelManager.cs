@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using UnityEngine;
 
 public class DunguenLevelManager : MonoBehaviour
@@ -14,6 +13,7 @@ public class DunguenLevelManager : MonoBehaviour
     public Transform ScaleHighPoint;
     public Transform ScalePointer;
     public List<Level> dungionLevels;
+    public Transform playerPos;
     public static DunguenLevelManager instance;
 
     private void Awake()
@@ -23,8 +23,8 @@ public class DunguenLevelManager : MonoBehaviour
 
     private void Update()
     {
-        Vector3 playerPos = PlayerInventary.instance.transform.position;
-        if(playerPos.y < ScalePanelAppearPoint.position.y)
+        Vector3 pos = playerPos.position;
+        if(pos.y < ScalePanelAppearPoint.position.y)
         {
             ShowScalePanel();
         }
@@ -42,8 +42,7 @@ public class DunguenLevelManager : MonoBehaviour
     private void ShowScalePanel()
     {
         ScalerPanel.SetActive(true);
-        Vector3 playerPos = PlayerInventary.instance.transform.position;
-        float target = Mathf.InverseLerp(highestPoint.position.y, lowestPoint.position.y, playerPos.y);
+        float target = Mathf.InverseLerp(highestPoint.position.y, lowestPoint.position.y, playerPos.position.y);
         ScalePointer.position = Vector3.Lerp(ScaleLowPoint.position, ScaleHighPoint.position, target);
     }
 

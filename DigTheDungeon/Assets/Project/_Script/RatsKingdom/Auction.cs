@@ -68,8 +68,8 @@ public class Auction : MonoBehaviour
             {
 				var slot = artefactList.GetSpriteByItemType(ItemStorage.items[i]);
                 Slots.Add(new Slot(slot.cost, slot.itemType, slot.sprite));
-                ItemStorage.items[i] = ItemType.Null;
             }
+			PlayerInventary.instance.RemoveAll();
         }
     }
 

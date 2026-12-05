@@ -26,7 +26,7 @@ public class PlayersDick : MonoBehaviour
     {
         if (!isOnHand)
             return;
-        if(Input.GetMouseButtonDown(0) && isDickable)
+        if(Input.GetMouseButton(0) && isDickable)
         {
             DickHole();
             DickColdown();

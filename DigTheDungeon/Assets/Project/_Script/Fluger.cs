@@ -102,7 +102,7 @@ public class Fluger : MonoBehaviour
 		while (!_cancelation.IsCancellationRequested)
 		{
 			trackingPoint = ArtefactGenerateManager.instance.GetClosestArtefact(transform.position);
-			await UniTask.Delay(1500);
+			await UniTask.Delay(5000);
 		}
 	}
 

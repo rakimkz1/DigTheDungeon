@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
-
 public class PlayerInventary : MonoBehaviour
 {
     public int invertorySize;
@@ -12,8 +10,7 @@ public class PlayerInventary : MonoBehaviour
 
     public ArtefactList so_spriteList;
     public static PlayerInventary instance;
-    private int currentItemNumber = 0;
-
+    private int currentItemNumber = 0;  
 
     private void Awake()
     {
@@ -51,6 +48,15 @@ public class PlayerInventary : MonoBehaviour
             }
         }
         return false;
+    }
+    public void RemoveAll()
+    {
+        for(int i = 0; i < ItemStorage.items.Count; i++)
+        {
+            ItemStorage.items[i] = ItemType.Null;
+            HideItem(i);
+        }
+        currentItemNumber = 0;
     }
     public void ShowItem(int index)
     {
