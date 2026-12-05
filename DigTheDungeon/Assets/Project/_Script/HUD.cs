@@ -2,15 +2,14 @@ using UnityEngine;
 
 public class HUD : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+	[SerializeField] private GameObject HUDContainer;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+	public void Hide()
+	{
+		HUDContainer.SetActive(false);
+	}
+	public void Show()
+	{
+		HUDContainer.SetActive(true);
+	}
 }

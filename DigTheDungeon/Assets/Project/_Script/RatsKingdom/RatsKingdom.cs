@@ -6,6 +6,7 @@ public class RatsKingdom : MonoBehaviour
 	public Transform kingdom;
 	public Transform auction;
 	public Transform shop;
+	public HUD hud;
 
 
 	private bool isDoing = false;
@@ -34,6 +35,8 @@ public class RatsKingdom : MonoBehaviour
 		auction.gameObject.SetActive(true);
 		shop.gameObject.SetActive(false);
 
+		hud.Hide();
+
 		PlotMachine.Instance.GoNext("Auction");
 
 		isDoing = true;
@@ -57,6 +60,8 @@ public class RatsKingdom : MonoBehaviour
 		if (isDoing) return;
 
 		PlotMachine.Instance.GoNext("ShopEntry");
+
+		hud.Show();
 
 		shop.gameObject.SetActive(true);
 		isDoing = true;

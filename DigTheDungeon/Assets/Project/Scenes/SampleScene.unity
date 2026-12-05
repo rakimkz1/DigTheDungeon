@@ -245,6 +245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 831998dacb5538b48891dc3ce6708bb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HUD
+  HUDContainer: {fileID: 1556374607}
 --- !u!1 &164266643
 GameObject:
   m_ObjectHideFlags: 0
@@ -8219,6 +8220,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1307674894577164554, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: hud
+      value: 
+      objectReference: {fileID: 58628069}
     - target: {fileID: 1620346399066079936, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -8458,6 +8463,34 @@ PrefabInstance:
     - target: {fileID: 8441057132218487820, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493815914295491806, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493815914295491806, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493815914295491806, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1143148740}
+    - target: {fileID: 8493815914295491806, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493815914295491806, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ExitRatKingdom
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493815914295491806, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Seller, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8493815914295491806, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8892773985540970898, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
