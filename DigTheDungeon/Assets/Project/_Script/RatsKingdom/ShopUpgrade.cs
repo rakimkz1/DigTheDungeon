@@ -106,6 +106,7 @@ public class ShopUpgrade : MonoBehaviour
 				BuyCostIncrease();
 				break;
 			case StoreItemType.Inkubator:
+				PlotMachine.Instance.SendKey("Inkubator");
 				break;
 		}
 	}

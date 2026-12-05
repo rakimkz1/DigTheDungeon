@@ -40,6 +40,8 @@ public class QuoteManager : MonoBehaviour
     private void CompleteQuote()
     {
         currentQuote++;
+        PlotMachine.Instance.SendKey("QuotaEnd");
+
         if(currentQuote == quoteList.Count)
         {
             GameOver();

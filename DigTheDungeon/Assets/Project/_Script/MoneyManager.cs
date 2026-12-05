@@ -5,6 +5,8 @@ public class MoneyManager : MonoBehaviour
 {
     public TextMeshProUGUI moneyCountText;
     public static MoneyManager instance;
+
+    private bool isMarked = false;
     private void Awake()
     {
         instance = this;
@@ -15,6 +17,16 @@ public class MoneyManager : MonoBehaviour
     {
         MoneyStorage.moneyCount += cash;
         ShowCashCount();
+
+        if (MoneyStorage.moneyCount >= 15 && !isMarked)
+        {
+			isMarked = true;
+            PlotMachine.Instance.SendKey("MoneyEnough");
+		}
+        else if (MoneyStorage.moneyCount < 15 && isMarked)
+		{
+			isMarked = false;
+		}
     }
 
     public bool SpendCash(int cash)

@@ -37,7 +37,7 @@ public class RatsKingdom : MonoBehaviour
 
 		hud.Hide();
 
-		PlotMachine.Instance.GoNext("Auction");
+		PlotMachine.Instance.SendKey("Auction");
 
 		isDoing = true;
 		kingdom.DOScale(1, 0.6f).SetEase(Ease.InOutBack).OnComplete(() => isDoing = false);
@@ -59,7 +59,7 @@ public class RatsKingdom : MonoBehaviour
 	{
 		if (isDoing) return;
 
-		PlotMachine.Instance.GoNext("ShopEntry");
+		PlotMachine.Instance.SendKey("ShopEntry");
 
 		hud.Show();
 

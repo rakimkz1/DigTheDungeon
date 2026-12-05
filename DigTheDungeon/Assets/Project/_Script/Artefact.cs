@@ -54,12 +54,12 @@ public class Artefact : MonoBehaviour, IInteractable
     {
         if (itemType == ItemType.NoSellableItem)
         {
-			PlotMachine.Instance.GoNext(PlotKey);
+			PlotMachine.Instance.SendKey(PlotKey);
 			Destroy(gameObject);
             return true;
 		}
 
-		PlotMachine.Instance.GoNext("GetThing");
+		PlotMachine.Instance.SendKey("GetThing");
 		return false;
 	}
 }

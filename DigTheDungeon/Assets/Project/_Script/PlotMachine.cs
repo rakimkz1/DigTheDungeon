@@ -9,16 +9,21 @@ public class PlotMachine : MonoBehaviour
 	public GameObject ShopInteraction;
 	public GameObject ShopSign;
 	public GameObject StartParticle;
+	public GameObject InkubatorButton;
+	public GameObject OtherShopSlots;
 
 	public PlayerToolSwitcher toolSwitcher;
+	public TipPopUp PopUp;
 
 	public Button AuctionToShop;
 	public Button AuctionToBack;
 
 
-	public string[] Keys = new string[] { "Shovel", "Fluger", "GetThing", "Auction", "Sell", "ShopEntry", "GetTheHighLevel" };
+	private string[] Keys = new string[] { "Shovel", "Fluger", "GetThing", "Auction", "Sell", "ShopEntry", "MoneyEnough", "Inkubator", "Monster", "QuotaEnd", "Monster", "QuotaEnd", "QuotaEnd", "QuotaEnd" };
+	public GameObject[] Tips;
 
 	public int CurrentStageIndex = 0;
+	public int TipIndex = 0;
 
 	private void Awake()
 	{
@@ -31,7 +36,7 @@ public class PlotMachine : MonoBehaviour
 	}
 
 
-	public void GoNext(string Key)
+	public void SendKey(string Key)
 	{
 		if (Keys[CurrentStageIndex] == Key)
 		{
@@ -47,26 +52,38 @@ public class PlotMachine : MonoBehaviour
 
 	public async UniTask PlotTimeLine()
 	{
+		// Начало
+
 		ShopInteraction.SetActive(false);
 		ShopSign.SetActive(false);
+		InkubatorButton.SetActive(true);
+		OtherShopSlots.SetActive(false);
 
 		toolSwitcher.isCanShovel = false;
 		toolSwitcher.isCanFluger = false;
 
-		await UniTask.WaitUntil(() => CurrentStageIndex == 1);
+		int needInd = 0;
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Подняла лопату
 
 		toolSwitcher.isCanShovel = true;
 		toolSwitcher.ToShovel();
 		StartParticle.SetActive(false);
 		// Monologue 1
 
-		await UniTask.WaitUntil(() => CurrentStageIndex == 2);
+		PopUp.OpenTip(Tips[TipIndex++]);
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Подняла Флюгер
 
 		toolSwitcher.isCanFluger = true;
 		toolSwitcher.ToFluger();
 		// Monologue 2
 
-		await UniTask.WaitUntil(() => CurrentStageIndex == 3);
+		PopUp.OpenTip(Tips[TipIndex++]);
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Нашла что то
 
 		ShopInteraction.SetActive(true);
 		ShopSign.SetActive(true);
@@ -74,28 +91,78 @@ public class PlotMachine : MonoBehaviour
 		// SetActive True Shop
 		// Show Tip Images for Shovel and for Fluger 
 
-		await UniTask.WaitUntil(() => CurrentStageIndex == 4);
+		PopUp.OpenTip(Tips[TipIndex++]);
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Зашла в аукцион
 
 		AuctionToShop.enabled = false;
 		AuctionToBack.enabled = false;
 
+		PopUp.OpenTip(Tips[TipIndex++]);
+
 		// Show Tip Images for Auction
 		// Monologue (Мне только надо выбрать самую выгодную для меня цену, иначе они сами примут решение.)
 
-		await UniTask.WaitUntil(() => CurrentStageIndex == 5);
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Продала находку	
 
 		AuctionToShop.enabled = true;
 
 		// Monologue (Тут вроде также есть магазинчик где я могла бы что то купить)
 
-		await UniTask.WaitUntil(() => CurrentStageIndex == 6);
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Зашла в Магазин
 
-		// Скорее пока он не пришел, мне нужно создать свое подземелье крепость!
+		AuctionToBack.enabled = true;
+		PopUp.OpenTip(Tips[TipIndex++]);
+
+		if (MoneyStorage.moneyCount < 15)
+		{
+			needInd++;
+			await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Деньги собрались для Инкубатора 15
+		}
 
 
-		await UniTask.WaitUntil(() => CurrentStageIndex == 7);
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Купили Инкубатор
 
-		// Монолог вместе с экраном позказки
+		InkubatorButton.SetActive(false);
+		OtherShopSlots.SetActive(true);
+		PopUp.OpenTip(Tips[TipIndex++]);
+
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда собрала первого картонного монстра:
+
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда собрала первого картонного монстра:
+
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда собрала всех монстров:
+
+		PopUp.OpenTip(Tips[TipIndex++]);
+
+
+
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда купила первого картонного Огра:
+
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда выполнила квоту: 
+
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда выполнила квоту: 
+
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда девочка отнесла картонную принцессу в глубокую нору:
+
 	}
 
 }

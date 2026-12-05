@@ -12,7 +12,8 @@ public class TipPopUp : MonoBehaviour
 	[SerializeField] private TextMeshProUGUI CloseTip, NextTip;
 
 	public GameObject[] Tips;
-	public int currentTip;
+	public GameObject currentTip;
+	public int currentTipIndex;
 
 	public bool isTipOpened = false;
 
@@ -32,39 +33,43 @@ public class TipPopUp : MonoBehaviour
 		}
 	}
 
-	public void OpenTip(GameObject[] tips)
+	public void OpenTip(GameObject tip)
 	{
-		if (tips == null || tips.Length == 0) return;
+		if (tip == null) return;
+
+		if (currentTip != null)
+		{
+			Destroy(currentTip);
+		}
 
 		transform.DOLocalMove(OpenedPos, 0.6f).SetEase(Ease.OutBack);
 		isTipOpened = true;
 
-		if (tips.Length > 1)
-		{
-			CloseTip.gameObject.SetActive(false);
-			NextTip.gameObject.SetActive(true);
-		}
-		else
-		{
-			CloseTip.gameObject.SetActive(true);
-			NextTip.gameObject.SetActive(false);
-		}
+		CloseTip.gameObject.SetActive(true);
+		NextTip.gameObject.SetActive(false);
 
+		currentTip = Instantiate(tip, Content);
 	}
 
 	public void CloseOrNext()
 	{
-		currentTip++;
+		currentTipIndex++;
 
-		if (currentTip >= Tips.Length)
+		if (currentTip != null)
+		{
+			Destroy(currentTip);
+		}
+
+		if (currentTipIndex >= Tips.Length)
 		{
 			transform.DOLocalMove(ClosedPos, 0.6f).SetEase(Ease.OutBack);
 			isTipOpened = false;
+
+			
 			return;
 		}
 
-		Tips[currentTip - 1].gameObject.SetActive(false);
-		Tips[currentTip].gameObject.SetActive(true);
 
+		//Tips[currentTipIndex].gameObject.SetActive(true);
 	}
 }

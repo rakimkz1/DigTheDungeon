@@ -15,6 +15,7 @@ public class Auction : MonoBehaviour
 
 	public Transform BackButton;
 	public Transform ShopButton;
+	public GameObject StartAuctionButton;
 
 	public AuctionSlots AuctionSlots;
 	public float CostMultiplier;
@@ -46,12 +47,15 @@ public class Auction : MonoBehaviour
             AuctionSlots.AddSlot(slot);
         }
 
+		StartAuctionButton.SetActive(true);
         Slots.Clear();
     }
 
     [ContextMenu("StartAuction")]
 	public void StartAuction()
 	{
+		if (AuctionSlots.slots.Count == 0) return;
+
 		_ = AuctionLoop();
 	}
 
@@ -143,7 +147,7 @@ public class Auction : MonoBehaviour
 		CdBar.fillAmount = 0;
 		isAuctioning = false;
 
-		PlotMachine.Instance.GoNext("Sell");
+		PlotMachine.Instance.SendKey("Sell");
 
 		BackButton.DOLocalMoveY(-453, 0.4f).SetEase(Ease.OutBack);
 		ShopButton.DOLocalMoveX(657, 0.6f).SetEase(Ease.OutBack);
