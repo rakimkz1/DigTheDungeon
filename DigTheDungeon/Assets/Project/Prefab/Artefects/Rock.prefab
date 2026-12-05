@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3695136225011027482}
   - component: {fileID: 4641652595476677391}
   m_Layer: 0
-  m_Name: rock
+  m_Name: Rock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -128,4 +128,8 @@ MonoBehaviour:
   points: []
   cost: 0
   carveThroushold: 0
-  itemType: 0
+  itemType: 17
+  pickUpSound:
+    clip: {fileID: 8300000, guid: dde603fbe8187b4438d3b93db161e3e5, type: 3}
+    volume: 1
+  PlotKey: 

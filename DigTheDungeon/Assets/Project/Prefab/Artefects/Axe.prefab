@@ -108,7 +108,11 @@ MonoBehaviour:
   points: []
   cost: 0
   carveThroushold: 0
-  itemType: 0
+  itemType: 1
+  pickUpSound:
+    clip: {fileID: 8300000, guid: dde603fbe8187b4438d3b93db161e3e5, type: 3}
+    volume: 1
+  PlotKey: 
 --- !u!65 &8973838222243640810
 BoxCollider:
   m_ObjectHideFlags: 0
