@@ -10,6 +10,7 @@ public class PlotMachine : MonoBehaviour
 	public GameObject ShopSign;
 	public GameObject StartParticle;
 	public GameObject InkubatorButton;
+	public GameObject Inkubator;
 	public GameObject OtherShopSlots;
 
 	public PlayerToolSwitcher toolSwitcher;
@@ -58,6 +59,7 @@ public class PlotMachine : MonoBehaviour
 		ShopSign.SetActive(false);
 		InkubatorButton.SetActive(true);
 		OtherShopSlots.SetActive(false);
+		Inkubator.SetActive(false);
 
 		toolSwitcher.isCanShovel = false;
 		toolSwitcher.isCanFluger = false;
@@ -130,8 +132,10 @@ public class PlotMachine : MonoBehaviour
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Купили Инкубатор
 
 		InkubatorButton.SetActive(false);
+		Inkubator.SetActive(true);
 		OtherShopSlots.SetActive(true);
 		PopUp.OpenTip(Tips[TipIndex++]);
+		AuctionToBack.onClick.Invoke();
 
 
 		needInd++;
