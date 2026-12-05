@@ -9,6 +9,8 @@ public class Seller : MonoBehaviour, IInteractable
     public int sceneIndex;
     public PlayerManager playerManager;
     public RatsKingdom kingdom;
+    public HUD hud;
+
     public void Interact()
     {
         AnimateCamera();
@@ -19,7 +21,9 @@ public class Seller : MonoBehaviour, IInteractable
         camera.Priority = 100;
         playerManager.isPause = true;
         animator.SetTrigger("EnterShop");
-    }
+		hud.Hide();
+
+	}
     public void ExitRatKingdom()
     {
         camera.Priority = -15;
