@@ -1,6 +1,5 @@
-using DG.Tweening;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ShopUpgrade : MonoBehaviour
 {
@@ -9,6 +8,10 @@ public class ShopUpgrade : MonoBehaviour
 	[SerializeField] PlayersDick Dick;
 	[SerializeField] PlayerInventary Inventary;
 	[SerializeField] Auction Auction;
+
+	[SerializeField] private TextMeshProUGUI descriptionText;
+
+	[SerializeField] private StoreItemType SelectedType;
 
 
 
@@ -40,6 +43,63 @@ public class ShopUpgrade : MonoBehaviour
 		Inventary.invertorySize = InventorySizeByLevel[0];
 	}
 
+
+
+	public void Select(string name, string description, StoreItemType type)
+	{
+		descriptionText.text = $"{description}\nСтоит {GetCostByType(type)} коробок";
+		SelectedType = type;
+	}
+
+	private int GetCostByType(StoreItemType type)
+	{
+		switch (type)
+		{
+			case StoreItemType.Inventory:
+				return InventorySizeCosts[InventoryLevel];
+			case StoreItemType.Distance:
+				return DistanceCosts[DistanceLevel];
+			case StoreItemType.Radius:
+				return RadiusCosts[RadiusLevel];
+			case StoreItemType.Coooldown:
+				return CDCosts[CDLevel];
+			case StoreItemType.Building:
+				return 0;
+			case StoreItemType.Income:
+				return CostIncreaseCosts[CostIncreaseLevel];
+			case StoreItemType.inkubator:
+				return 15;
+		}
+
+		return -1;
+	}
+
+	public void Buy()
+	{
+		switch (SelectedType)
+		{
+			case StoreItemType.Inventory:
+				BuyInventorySize();
+				break;
+			case StoreItemType.Distance:
+				BuyDistance();
+				break;
+			case StoreItemType.Radius:
+				BuyRadius();
+				break;
+			case StoreItemType.Coooldown:
+				BuyInventorySize();
+				break;
+			case StoreItemType.Building:
+				BuyCooldown();
+				break;
+			case StoreItemType.Income:
+				BuyCostIncrease();
+				break;
+			case StoreItemType.inkubator:
+				break;
+		}
+	}
 
 	public void BuyRadius()
 	{
