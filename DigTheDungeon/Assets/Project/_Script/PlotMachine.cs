@@ -12,6 +12,7 @@ public class PlotMachine : MonoBehaviour
 	public GameObject InkubatorButton;
 	public GameObject Inkubator;
 	public GameObject OtherShopSlots;
+	public PlayersDick dick;
 
 	public PlayerToolSwitcher toolSwitcher;
 	public TipPopUp PopUp;
@@ -60,6 +61,7 @@ public class PlotMachine : MonoBehaviour
 		InkubatorButton.SetActive(true);
 		OtherShopSlots.SetActive(false);
 		Inkubator.SetActive(false);
+		dick.enabled = false;
 
 		toolSwitcher.isCanShovel = false;
 		toolSwitcher.isCanFluger = false;
@@ -68,6 +70,7 @@ public class PlotMachine : MonoBehaviour
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Подняла лопату
 
+		dick.enabled = true;
 		toolSwitcher.isCanShovel = true;
 		toolSwitcher.ToShovel();
 		StartParticle.SetActive(false);

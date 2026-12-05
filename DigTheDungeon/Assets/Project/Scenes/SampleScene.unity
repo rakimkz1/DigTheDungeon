@@ -2402,6 +2402,7 @@ MonoBehaviour:
   InkubatorButton: {fileID: 1901933107}
   Inkubator: {fileID: 762200477}
   OtherShopSlots: {fileID: 1255856010}
+  dick: {fileID: 785106142537113011}
   toolSwitcher: {fileID: 785106142537113014}
   PopUp: {fileID: 183335518}
   AuctionToShop: {fileID: 21559313}

@@ -16,9 +16,9 @@ public class ShopUpgrade : MonoBehaviour
 
 
 
-	readonly float[] RadiusByLevel = new float[] { 0.2f, 0.3f, 0.45f, 0.8f };
-	readonly float[] CDByLevel = new float[] { 1f, 0.6f, 0.3f, 0.12f };
-	readonly float[] DistanceByLevel = new float[] { 1f, 1.5f, 2f, 3f };
+	readonly float[] RadiusByLevel = new float[] { 0.34f, 0.44f, 0.52f, 0.6f };
+	readonly float[] CDByLevel = new float[] { 0.7f, 0.5f, 0.3f, 0.12f };
+	readonly float[] DistanceByLevel = new float[] { 1.2f, 1.7f, 2.2f, 3f };
 	readonly float[] CostIncreaseByLevel = new float[] { 1f, 1.5f, 2};
 	readonly int[] InventorySizeByLevel = new int[] { 3, 4, 5};
 
