@@ -44,7 +44,7 @@ public class DunguenLevelManager : MonoBehaviour
         ScalerPanel.SetActive(true);
         Vector3 playerPos = PlayerInventary.instance.transform.position;
         float target = Mathf.InverseLerp(highestPoint.position.y, lowestPoint.position.y, playerPos.y);
-        ScalePointer.position = Vector3.Lerp(lowestPoint.position, highestPoint.position, target);
+        ScalePointer.position = Vector3.Lerp(ScaleLowPoint.position, ScaleHighPoint.position, target);
     }
 
     public int GetDungeonLevelOnPoint(Vector3 point)
