@@ -117,11 +117,13 @@ public class PlotMachine : MonoBehaviour
 		AuctionToBack.enabled = true;
 		PopUp.OpenTip(Tips[TipIndex++]);
 
-		if (MoneyStorage.moneyCount < 15)
+		if (MoneyStorage.moneyCount >= 15)
 		{
-			needInd++;
-			await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Деньги собрались для Инкубатора 15
+			CurrentStageIndex++;
 		}
+
+		needInd++;
+		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Деньги собрались для Инкубатора 15
 
 
 		needInd++;

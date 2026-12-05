@@ -1,5 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Incubator : MonoBehaviour, IInteractable
 {
@@ -7,6 +9,8 @@ public class Incubator : MonoBehaviour, IInteractable
     public Transform spawnPoint;
     public int[] cardonCosts;
     public int[] cardonWaits;
+
+    public Image Circle;
 
     private bool isSpawning = false;
 
@@ -22,7 +26,11 @@ public class Incubator : MonoBehaviour, IInteractable
     {
 		isSpawning = true;
 
-        await UniTask.WaitForSeconds(cardonWaits[currentQuote]);
+        Circle.DOFillAmount(1, cardonWaits[currentQuote]);
+
+		await UniTask.WaitForSeconds(cardonWaits[currentQuote]);
+
+		Circle.DOFillAmount(0, 0.9f);
 
 		GameObject cardon = Instantiate(cardonPrefabs[currentQuote], spawnPoint.position, Quaternion.identity);
 
