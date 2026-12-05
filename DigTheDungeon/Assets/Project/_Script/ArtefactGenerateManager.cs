@@ -8,8 +8,11 @@ public class ArtefactGenerateManager : MonoBehaviour
     public int sizeY;
     public int SizeZ;
     public float cellSize;
-    public List<ArtefactDate> artefactDates = new();
-
+    public List<ArtefactDate> artefact1Level = new();
+    public List<ArtefactDate> artefact2Level = new();
+    public List<ArtefactDate> arterfact3Level = new();
+    public List<ArtefactDate> arterfact4Level = new();
+    public List<int> artefactNumber;
     public int artefactMaxCount;
     public int artefactMinCount;
     public AnimationCurve costCurve;
@@ -32,73 +35,29 @@ public class ArtefactGenerateManager : MonoBehaviour
 
     private void GenerateArtefacts()
     {
-        if (artefactCount <= 0 || artefactDates == null || artefactDates.Count == 0)
-            return;
-
-        int curveSamples = Mathf.Max(2, sizeY);
-        float[] heightWeights = new float[curveSamples];
-        float totalWeight = 0f;
-
-        for (int i = 0; i < curveSamples; i++)
+        for(int i = 0; i < artefactNumber.Count; i++)
         {
-            float height = curveSamples == 1 ? 0f : (float)i / (curveSamples - 1);
-            float weight = countCurve == null ? 1f : Mathf.Max(0f, countCurve.Evaluate(height));
-
-            heightWeights[i] = weight;
-            totalWeight += weight;
-        }
-
-        for (int i = 0; i < artefactCount; i++)
-        {
-            int heightIndex = 0;
-            if (totalWeight > 0f)
+            Vector2 range = DunguenLevelManager.instance.GetLevelRange(i);
+            for(int j = 0; j < artefactNumber[i]; j++)
             {
-                float randomWeight = UnityEngine.Random.value * totalWeight;
-                for (int j = 0; j < heightWeights.Length; j++)
-                {
-                    randomWeight -= heightWeights[j];
-                    if (randomWeight <= 0f)
-                    {
-                        heightIndex = j;
-                        break;
-                    }
-                }
+                Vector3 localPosition = new(UnityEngine.Random.Range(0f, sizeX) * cellSize, UnityEngine.Random.Range(range.x, range.y), UnityEngine.Random.Range(0f, SizeZ) * cellSize);
+                GameObject target = Instantiate(GetRandomArtefact(i), transform.TransformPoint(localPosition), Quaternion.LookRotation(UnityEngine.Random.onUnitSphere), transform);
+                ArtefactsPosition.Add(target.transform);
             }
-            else
-            {
-                heightIndex = UnityEngine.Random.Range(0, curveSamples);
-            }
-
-            float normalizedHeight = curveSamples == 1
-                ? 0f
-                : (float)heightIndex / (curveSamples - 1);
-            float height = normalizedHeight * sizeY;
-            float targetCost = costCurve == null ? 0f : costCurve.Evaluate(normalizedHeight);
-
-            ArtefactDate selectedArtefact = null;
-            float closestCostDifference = float.MaxValue;
-            foreach (ArtefactDate artefact in artefactDates)
-            {
-                if (artefact == null || artefact.ArtefactPrefab == null)
-                    continue;
-
-                float costDifference = Mathf.Abs(artefact.cost - targetCost);
-                if (selectedArtefact == null || costDifference < closestCostDifference)
-                {
-                    selectedArtefact = artefact;
-                    closestCostDifference = costDifference;
-                }
-            }
-
-            if (selectedArtefact == null)
-                continue;
-
-            Vector3 localPosition = new(UnityEngine.Random.Range(0f, sizeX) * cellSize,height * cellSize,UnityEngine.Random.Range(0f, SizeZ) * cellSize);
-
-            GameObject target = Instantiate(selectedArtefact.ArtefactPrefab,transform.TransformPoint(localPosition),Quaternion.identity,transform);
-            ArtefactsPosition.Add(target.transform);
         }
     }
+
+    private GameObject GetRandomArtefact(int i)
+    {
+        if (i == 0)
+            return artefact1Level[UnityEngine.Random.Range(0, artefact1Level.Count - 1)].ArtefactPrefab;
+        if (i == 1)
+            return artefact2Level[UnityEngine.Random.Range(0, artefact2Level.Count - 1)].ArtefactPrefab;
+        if (i == 2)
+            return arterfact3Level[UnityEngine.Random.Range(0, arterfact3Level.Count - 1)].ArtefactPrefab;
+        return arterfact4Level[UnityEngine.Random.Range(0, arterfact4Level.Count - 1)].ArtefactPrefab;
+    }
+
     public Transform GetClosestArtefact(Vector3 pos)
     {
         float min = float.MaxValue;
@@ -118,5 +77,4 @@ public class ArtefactGenerateManager : MonoBehaviour
 public class ArtefactDate
 {
     public GameObject ArtefactPrefab;
-    public float cost;
 }

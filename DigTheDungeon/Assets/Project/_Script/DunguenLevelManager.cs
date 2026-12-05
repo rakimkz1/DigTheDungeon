@@ -1,19 +1,50 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using UnityEngine;
-
 
 public class DunguenLevelManager : MonoBehaviour
 {
     public Transform highestPoint;
     public Transform lowestPoint;
 
+    public Transform ScalePanelAppearPoint;
+    public GameObject ScalerPanel;
+    public Transform ScaleLowPoint;
+    public Transform ScaleHighPoint;
+    public Transform ScalePointer;
     public List<Level> dungionLevels;
     public static DunguenLevelManager instance;
 
     private void Awake()
     {
         instance = this;
+    }
+
+    private void Update()
+    {
+        Vector3 playerPos = PlayerInventary.instance.transform.position;
+        if(playerPos.y < ScalePanelAppearPoint.position.y)
+        {
+            ShowScalePanel();
+        }
+        else
+        {
+            CloseScalePanel();
+        }
+    }
+
+    private void CloseScalePanel()
+    {
+        ScalerPanel.SetActive(false);
+    }
+
+    private void ShowScalePanel()
+    {
+        ScalerPanel.SetActive(true);
+        Vector3 playerPos = PlayerInventary.instance.transform.position;
+        float target = Mathf.InverseLerp(highestPoint.position.y, lowestPoint.position.y, playerPos.y);
+        ScalePointer.position = Vector3.Lerp(lowestPoint.position, highestPoint.position, target);
     }
 
     public int GetDungeonLevelOnPoint(Vector3 point)
@@ -28,6 +59,12 @@ public class DunguenLevelManager : MonoBehaviour
                 return (dungionLevels.Count - 1) - i;
         }
         return -1;
+    }
+    public Vector2 GetLevelRange(int level)
+    {
+        float min = Vector3.Lerp(highestPoint.position, lowestPoint.position, dungionLevels[level].lowPoint).y;
+        float max = Vector3.Lerp(highestPoint.position, lowestPoint.position, dungionLevels[level].highPoint).y;
+        return new Vector2(min, max);
     }
 
     [Serializable]

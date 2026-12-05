@@ -20,5 +20,7 @@
     Rock,
     Spoon,
     Stick,
+    Dragon,
+    Armor,
     NoSellableItem
 }

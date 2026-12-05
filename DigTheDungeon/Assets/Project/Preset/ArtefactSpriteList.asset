@@ -14,65 +14,65 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArtefactSpriteList
   artefactSprites:
   - itemType: 1
-    sprite: {fileID: 21300000, guid: 0c954365054c1a1439d6cd8162a5b33b, type: 3}
-    cost: 10000
+    sprite: {fileID: 21300000, guid: 30db0404efe764045a61107dae8c8992, type: 3}
+    cost: 40
   - itemType: 2
-    sprite: {fileID: 21300000, guid: 06401baeea9e89847a75a2b73178dcda, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: bf42edb402d3c254383a2ed525d4af9a, type: 3}
+    cost: 12
   - itemType: 3
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: af827e03aabc4cf4e8d7f4aae91f4468, type: 3}
+    cost: 50
   - itemType: 4
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 694100992d33aca4c817a07e6f27874c, type: 3}
+    cost: 3
   - itemType: 5
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 4dc368afbf8e0ce4b88653cdf71eebeb, type: 3}
+    cost: 4
   - itemType: 6
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 02af519994aa49d4eb70549b0a9513b9, type: 3}
+    cost: 65
   - itemType: 7
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: d3984fbe92b82a44cbe781fea27397b7, type: 3}
+    cost: 15
   - itemType: 8
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 1bae6fb6472fdcd47b4893ffc72fe459, type: 3}
+    cost: 12
   - itemType: 9
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: dbeda9980448b1743b1db18bdf486bbe, type: 3}
+    cost: 5
   - itemType: 10
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 00bb6d49bfda2e84c90f7d38d22403e4, type: 3}
+    cost: 5
   - itemType: 11
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: c9a46b34d8f1dd149b27aacaf98458e8, type: 3}
+    cost: 14
   - itemType: 12
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 2935cd431d9ff05439e3ef18e57cac7d, type: 3}
+    cost: 70
   - itemType: 13
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: f8b9f0c171611b64b8f8da630d1bb7e0, type: 3}
+    cost: 10
   - itemType: 14
     sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
     cost: 100000
   - itemType: 15
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: c255d9554e8a1dc4d9431b8ea16dd131, type: 3}
+    cost: 13
   - itemType: 16
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 7d6bda0b6ddf691498bfc2bc60495712, type: 3}
+    cost: 50
   - itemType: 17
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: f18e5ba669ff9b14bbb586f56614da08, type: 3}
+    cost: 1
   - itemType: 18
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: c0eaa286770bce0438ee3f40b538830c, type: 3}
+    cost: 2
   - itemType: 19
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 0d170169353702744899a42475a32aa1, type: 3}
+    cost: 8
   - itemType: 20
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
-  - itemType: 0
-    sprite: {fileID: 21300000, guid: c476d1ef86885584c82264c1e4331c41, type: 3}
-    cost: 100000
+    sprite: {fileID: 21300000, guid: 024612d3bc176b948bb7ef97a8d527b2, type: 3}
+    cost: 120
+  - itemType: 21
+    sprite: {fileID: 21300000, guid: e3bf4863eb9ae4540a6bf9b2706ef239, type: 3}
+    cost: 120

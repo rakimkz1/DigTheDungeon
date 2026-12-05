@@ -311,11 +311,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &171269148 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7399051468913925561, guid: 1099b9623a4e33745ab8c6648330141e, type: 3}
-  m_PrefabInstance: {fileID: 1255856009}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &173422840
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +591,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a18a7c6e9b7c1484b88b2be6d81e413f, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1408,6 +1403,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DunguenLevelManager
   highestPoint: {fileID: 517575237}
   lowestPoint: {fileID: 1097093469}
+  ScalePanelAppearPoint: {fileID: 0}
+  ScalerPanel: {fileID: 0}
+  ScaleLowPoint: {fileID: 0}
+  ScaleHighPoint: {fileID: 0}
+  ScalePointer: {fileID: 0}
   dungionLevels:
   - highPoint: 1
     lowPoint: 0.85
@@ -2104,20 +2104,13 @@ MonoBehaviour:
   ShopInteraction: {fileID: 1143148738}
   ShopSign: {fileID: 1938484792}
   StartParticle: {fileID: 782136513}
-  InkubatorButton: {fileID: 1901933107}
-  OtherShopSlots: {fileID: 171269148}
+  InkubatorButton: {fileID: 0}
+  OtherShopSlots: {fileID: 0}
   toolSwitcher: {fileID: 785106142537113014}
-  PopUp: {fileID: 183335518}
+  PopUp: {fileID: 0}
   AuctionToShop: {fileID: 21559313}
   AuctionToBack: {fileID: 518905027}
-  Tips:
-  - {fileID: 106255141611052181, guid: 87af930f290eb7146a7dc7c4ad2dba8f, type: 3}
-  - {fileID: 106255141611052181, guid: 0f131f75e1c234f45bfc314ceb9742a3, type: 3}
-  - {fileID: 106255141611052181, guid: 7b4cd6604f1ba004db87b46ddaf387fb, type: 3}
-  - {fileID: 106255141611052181, guid: 18b2aa83c6365c4419f95e90e5091a53, type: 3}
-  - {fileID: 106255141611052181, guid: b9d39e0d83a2eb948ab9e93f8fc099d5, type: 3}
-  - {fileID: 106255141611052181, guid: b1e68fddf5fb770498bc47d1278fb620, type: 3}
-  - {fileID: 106255141611052181, guid: bb61d8732c0541744a9bb37c0c9a67bf, type: 3}
+  Tips: []
   CurrentStageIndex: 0
   TipIndex: 0
 --- !u!1 &639614246
@@ -11850,9 +11843,31 @@ MonoBehaviour:
   sizeY: 75
   SizeZ: 45
   cellSize: 0.15
-  artefactDates:
+  artefact1Level:
+  - ArtefactPrefab: {fileID: 4501548800519316770, guid: ada8b1c7e838f934aa035e569d6a403c, type: 3}
+  - ArtefactPrefab: {fileID: 6073319124768328187, guid: a48fb4e95b73e1d4799314a9a871350f, type: 3}
+  - ArtefactPrefab: {fileID: 2902927030842759997, guid: a20ee5d10527a3c4098d4d29831f30e5, type: 3}
+  - ArtefactPrefab: {fileID: 6402309712736337109, guid: 81e985afca27a7d468454e0a34185338, type: 3}
+  - ArtefactPrefab: {fileID: 1511696300519241905, guid: 6099847fd7a048a459d2923c8f32c8c7, type: 3}
+  - ArtefactPrefab: {fileID: 5030164360795460562, guid: c459b1eb62a2e814e8b2e1de7e6fe1a2, type: 3}
+  artefact2Level:
   - ArtefactPrefab: {fileID: 1968537785990822269, guid: b2ec39a15e966ba42812991f4bf4326f, type: 3}
-    cost: 100
+  - ArtefactPrefab: {fileID: 1319985970411130036, guid: 671650a29719d0d40badd5e1653fd815, type: 3}
+  - ArtefactPrefab: {fileID: 3478694419005033881, guid: 4ca60672f8f6d30498b4c4cc0d871ea1, type: 3}
+  - ArtefactPrefab: {fileID: 4357663243021062729, guid: 900d65ef03cb42b458dee70aeef8795c, type: 3}
+  - ArtefactPrefab: {fileID: 4312984852924568258, guid: 4f02dd6358742e244a41c976d5420345, type: 3}
+  - ArtefactPrefab: {fileID: 4747780613257038357, guid: 94eba4b4693ddfd4d9dfdfc628ab19d2, type: 3}
+  - ArtefactPrefab: {fileID: 5312930183195823430, guid: b95af7b8899ec3d4f86af94caba31205, type: 3}
+  arterfact3Level:
+  - ArtefactPrefab: {fileID: 5271368150390021484, guid: a13228611e4761a4fa09b688eb3e1d73, type: 3}
+  - ArtefactPrefab: {fileID: 8862568069623433444, guid: 11ae203e5b6dd614694c1ee1fa7f4239, type: 3}
+  - ArtefactPrefab: {fileID: 870064581859910609, guid: 211665c60de1d844b8673c53eb976ef5, type: 3}
+  - ArtefactPrefab: {fileID: 7060688625338175489, guid: 9d477e3c5dcbcf1498ac06a847e35522, type: 3}
+  - ArtefactPrefab: {fileID: 4453405909438651996, guid: bffabf9140075864f8052d24c28c5d9f, type: 3}
+  arterfact4Level:
+  - ArtefactPrefab: {fileID: 1671117110257095208, guid: 2ded63437d2725c478325227762640f4, type: 3}
+  - ArtefactPrefab: {fileID: 3089667908217097082, guid: 79784c14bba901044bb2bd734e389ea2, type: 3}
+  artefactNumber: 0c000000080000000500000001000000
   artefactMaxCount: 50
   artefactMinCount: 35
   costCurve:
