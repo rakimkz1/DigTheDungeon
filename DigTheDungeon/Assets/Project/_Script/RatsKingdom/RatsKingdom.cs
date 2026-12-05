@@ -51,7 +51,7 @@ public class RatsKingdom : MonoBehaviour
 		Cursor.lockState = CursorLockMode.Locked;
         isDoing = true;
 		kingdom.DOScale(0, 0.6f).SetEase(Ease.InOutBack).OnComplete(() => { kingdom.gameObject.SetActive(false); isDoing = false; });
-		
+		hud.Show();
 	}
 
 
@@ -61,7 +61,7 @@ public class RatsKingdom : MonoBehaviour
 
 		PlotMachine.Instance.SendKey("ShopEntry");
 
-		hud.Show();
+		//hud.Show();
 
 		shop.gameObject.SetActive(true);
 		isDoing = true;

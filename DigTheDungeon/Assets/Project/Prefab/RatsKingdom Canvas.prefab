@@ -2690,6 +2690,7 @@ RectTransform:
   m_Children:
   - {fileID: 920512389967448670}
   - {fileID: 3022925495965252114}
+  - {fileID: 6590353535257537017}
   m_Father: {fileID: 7684754535801789907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4988,7 +4989,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 36, y: -595}
-  m_SizeDelta: {x: 127.0396, y: 236.6387}
+  m_SizeDelta: {x: 127.0396, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1760886340635390978
 MonoBehaviour:
@@ -6262,7 +6263,7 @@ RectTransform:
   m_Children:
   - {fileID: 6955348388073953361}
   - {fileID: 2398414689205110976}
-  m_Father: {fileID: 920512389967448670}
+  m_Father: {fileID: 3897637574739379222}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -7615,7 +7616,6 @@ RectTransform:
   - {fileID: 1937932115299432918}
   - {fileID: 1099663737072897820}
   - {fileID: 4336466103470791364}
-  - {fileID: 6590353535257537017}
   - {fileID: 4853915589015816487}
   - {fileID: 3581126138286532913}
   - {fileID: 892711540264980960}
@@ -7659,6 +7659,7 @@ MonoBehaviour:
   CdBar: {fileID: 7466227325463447612}
   BackButton: {fileID: 384201568664171411}
   ShopButton: {fileID: 1099663737072897820}
+  StartAuctionButton: {fileID: 0}
   AuctionSlots: {fileID: 5473553130113950396}
   CostMultiplier: 0
   isAuctioning: 0

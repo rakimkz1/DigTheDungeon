@@ -13,6 +13,7 @@ public class PlotMachine : MonoBehaviour
 	public GameObject Inkubator;
 	public GameObject OtherShopSlots;
 	public PlayersDick dick;
+	public GameObject QuotePanel;
 
 	public PlayerToolSwitcher toolSwitcher;
 	public TipPopUp PopUp;
@@ -62,6 +63,7 @@ public class PlotMachine : MonoBehaviour
 		OtherShopSlots.SetActive(false);
 		Inkubator.SetActive(false);
 		dick.enabled = false;
+		QuotePanel.SetActive(false);
 
 		toolSwitcher.isCanShovel = false;
 		toolSwitcher.isCanFluger = false;
@@ -139,6 +141,7 @@ public class PlotMachine : MonoBehaviour
 		OtherShopSlots.SetActive(true);
 		PopUp.OpenTip(Tips[TipIndex++]);
 		AuctionToBack.onClick.Invoke();
+		QuotePanel.SetActive(true);
 
 
 		needInd++;
