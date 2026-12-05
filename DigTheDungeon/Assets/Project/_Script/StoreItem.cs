@@ -4,7 +4,7 @@ public class StoreItem : MonoBehaviour
 {
 	public string Name;
 	public string LongDescription;
-	public int Cost;
+	public StoreItemType Type;
 
 	[SerializeField] private ShopUpgrade upgrade;
 
@@ -17,4 +17,21 @@ public class StoreItem : MonoBehaviour
 	{
 
 	}
+
+	public void OnClick()
+	{
+		upgrade.Select(Name, LongDescription, Type);
+	}
+}
+
+
+public enum StoreItemType
+{
+	Inventory,
+	Distance,
+	Radius,
+	Cooldown,
+	Income,
+	Building,
+	Inkubator
 }

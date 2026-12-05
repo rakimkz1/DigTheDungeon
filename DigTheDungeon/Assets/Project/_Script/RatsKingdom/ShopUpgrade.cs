@@ -10,6 +10,7 @@ public class ShopUpgrade : MonoBehaviour
 	[SerializeField] Auction Auction;
 
 	[SerializeField] private TextMeshProUGUI descriptionText;
+	[SerializeField] private GameObject BuyButton;
 
 	[SerializeField] private StoreItemType SelectedType;
 
@@ -44,10 +45,18 @@ public class ShopUpgrade : MonoBehaviour
 	}
 
 
+	private void OnEnable()
+	{
+		BuyButton.SetActive(false);
+		descriptionText.text = "";
+	}
+
+
 
 	public void Select(string name, string description, StoreItemType type)
 	{
 		descriptionText.text = $"{description}\nСтоит {GetCostByType(type)} коробок";
+		BuyButton.SetActive(true);
 		SelectedType = type;
 	}
 
@@ -61,13 +70,13 @@ public class ShopUpgrade : MonoBehaviour
 				return DistanceCosts[DistanceLevel];
 			case StoreItemType.Radius:
 				return RadiusCosts[RadiusLevel];
-			case StoreItemType.Coooldown:
+			case StoreItemType.Cooldown:
 				return CDCosts[CDLevel];
 			case StoreItemType.Building:
 				return 0;
 			case StoreItemType.Income:
 				return CostIncreaseCosts[CostIncreaseLevel];
-			case StoreItemType.inkubator:
+			case StoreItemType.Inkubator:
 				return 15;
 		}
 
@@ -87,7 +96,7 @@ public class ShopUpgrade : MonoBehaviour
 			case StoreItemType.Radius:
 				BuyRadius();
 				break;
-			case StoreItemType.Coooldown:
+			case StoreItemType.Cooldown:
 				BuyInventorySize();
 				break;
 			case StoreItemType.Building:
@@ -96,7 +105,7 @@ public class ShopUpgrade : MonoBehaviour
 			case StoreItemType.Income:
 				BuyCostIncrease();
 				break;
-			case StoreItemType.inkubator:
+			case StoreItemType.Inkubator:
 				break;
 		}
 	}
