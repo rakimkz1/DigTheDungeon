@@ -16,6 +16,7 @@ public class PlotMachine : MonoBehaviour
 	public GameObject QuotePanel;
 
 	public PlayerToolSwitcher toolSwitcher;
+	public CharacterMonologue characterMonologue;
 	public TipPopUp PopUp;
 
 	public Button AuctionToShop;
@@ -57,6 +58,8 @@ public class PlotMachine : MonoBehaviour
 	{
 		// Начало
 
+		characterMonologue.PlayAudio(0);
+
 		ShopInteraction.SetActive(false);
 		ShopSign.SetActive(false);
 		InkubatorButton.SetActive(true);
@@ -76,6 +79,8 @@ public class PlotMachine : MonoBehaviour
 		toolSwitcher.isCanShovel = true;
 		toolSwitcher.ToShovel();
 		StartParticle.SetActive(false);
+
+		characterMonologue.PlayAudio(1, () =>characterMonologue.PlayAudio(2) );
 		// Monologue 1
 
 		PopUp.OpenTip(Tips[TipIndex++]);
@@ -85,6 +90,7 @@ public class PlotMachine : MonoBehaviour
 
 		toolSwitcher.isCanFluger = true;
 		toolSwitcher.ToFluger();
+		characterMonologue.PlayAudio(3);
 		// Monologue 2
 
 		PopUp.OpenTip(Tips[TipIndex++]);
@@ -94,6 +100,7 @@ public class PlotMachine : MonoBehaviour
 
 		ShopInteraction.SetActive(true);
 		ShopSign.SetActive(true);
+		characterMonologue.PlayAudio(4);
 
 		// SetActive True Shop
 		// Show Tip Images for Shovel and for Fluger 
@@ -103,25 +110,27 @@ public class PlotMachine : MonoBehaviour
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Зашла в аукцион
 
-		AuctionToShop.enabled = false;
-		AuctionToBack.enabled = false;
+		AuctionToShop.gameObject.SetActive(false);
+		AuctionToBack.gameObject.SetActive(false);
 
 		PopUp.OpenTip(Tips[TipIndex++]);
 
+		characterMonologue.PlayAudio(5);
 		// Show Tip Images for Auction
 		// Monologue (Мне только надо выбрать самую выгодную для меня цену, иначе они сами примут решение.)
 
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Продала находку	
 
-		AuctionToShop.enabled = true;
+		AuctionToShop.gameObject.SetActive(true);
 
+		characterMonologue.PlayAudio(6);
 		// Monologue (Тут вроде также есть магазинчик где я могла бы что то купить)
 
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Зашла в Магазин
 
-		AuctionToBack.enabled = true;
+		AuctionToBack.gameObject.SetActive(true);
 		PopUp.OpenTip(Tips[TipIndex++]);
 
 		if (MoneyStorage.moneyCount >= 15)
@@ -132,6 +141,7 @@ public class PlotMachine : MonoBehaviour
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Деньги собрались для Инкубатора 15
 
+		characterMonologue.PlayAudio(7);
 
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Купили Инкубатор
@@ -143,10 +153,7 @@ public class PlotMachine : MonoBehaviour
 		AuctionToBack.onClick.Invoke();
 		QuotePanel.SetActive(true);
 
-
-		needInd++;
-		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда собрала первого картонного монстра:
-
+		characterMonologue.PlayAudio(8, () => characterMonologue.PlayAudio(9));
 
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда собрала первого картонного монстра:
@@ -167,9 +174,12 @@ public class PlotMachine : MonoBehaviour
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда выполнила квоту: 
 
+		characterMonologue.PlayAudio(10);
 
 		needInd++;
 		await UniTask.WaitUntil(() => CurrentStageIndex == needInd); // Когда выполнила квоту: 
+
+		characterMonologue.PlayAudio(11);
 
 
 		needInd++;
