@@ -45,11 +45,16 @@ public class PlayersDick : MonoBehaviour
         int randomIndex = Random.Range(0, digAudioList.Length);
         if(hit.collider != null)
         {
+            float radiusMulti = 1f;
             Instantiate(DickEffect, hit.point, Quaternion.identity);
+            int level = DunguenLevelManager.instance.GetDungeonLevelOnPoint(hit.point);
+            if (level > QuoteManager.instance.currentQuote)
+                radiusMulti = 0.1f;
+
             anim.speed = 1f / dickColdown;
             AudioManager.instance.PlayOneShoot(digAudioList[randomIndex]);
             anim.Play("Sholver");
-            GroundView.Instance.CarveHole(hit.point, dickRadius);
+            GroundView.Instance.CarveHole(hit.point, dickRadius * radiusMulti);
         }
     }
 }
